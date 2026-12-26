@@ -272,9 +272,9 @@ const SEO_ROUTE_GROUPS: SeoRouteGroup[] = [
       en: "/en/pricing",
     },
     headings: {
-      uz: "Maktabingiz uchun narx va sinov shartlari.",
-      ru: "Цена и пробный период для вашей автошколы.",
-      en: "Pricing and trial terms for your school.",
+      uz: "Narx va sinov shartlari yozma taklifda kelishiladi.",
+      ru: "Цена и условия пробного периода согласовываются в письменном предложении.",
+      en: "Pricing and trial terms are agreed in a written offer.",
     },
     titleSignals: { uz: "Tariflar", ru: "Тарифы", en: "Pricing" },
   },

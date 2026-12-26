@@ -997,7 +997,7 @@ export const SEO_PAGES: Record<
         "Namuna demoni oching. Maktabingiz uchun 14 kunlik sinov, narx va cheklovlarni boshlashdan oldin yozma kelishing.",
       keywords: ["avtomaktab CRM narxi", "avtomaktab tariflari", "boshqaruv tizimi narxi"],
       eyebrow: "Tariflar va sinov",
-      heading: "Maktabingiz uchun narx va sinov shartlari.",
+      heading: "Narx va sinov shartlari yozma taklifda kelishiladi.",
       intro:
         "Demo namuna ma’lumotlari bilan ishlaydi. Maktabingiz ma’lumotlari bilan 14 kunlik sinov, narx va cheklovlarni oldindan yozma kelishamiz.",
       visual: "pricing-cards",
@@ -1034,7 +1034,7 @@ export const SEO_PAGES: Record<
         "Откройте демо. Цену и ограничения 14-дневного пробного периода для вашей автошколы согласуем письменно до начала.",
       keywords: ["стоимость CRM для автошколы", "тарифы автошколы", "цена системы управления"],
       eyebrow: "Тарифы и пробный период",
-      heading: "Цена и пробный период для вашей автошколы.",
+      heading: "Цена и условия пробного периода согласовываются в письменном предложении.",
       intro:
         "Демо использует вымышленные данные. 14-дневный пробный период работает на данных вашей школы. Цену и ограничения согласуем письменно до начала.",
       visual: "pricing-cards",
@@ -1071,7 +1071,7 @@ export const SEO_PAGES: Record<
         "Explore the demo. Agree on pricing and limits for a 14-day trial with your school’s data in writing before starting.",
       keywords: ["driving school CRM pricing", "driving school management pricing", "14-day school trial"],
       eyebrow: "Pricing and trial",
-      heading: "Pricing and trial terms for your school.",
+      heading: "Pricing and trial terms are agreed in a written offer.",
       intro:
         "The demo uses sample data. The 14-day trial uses your school’s data. We agree on pricing and limits in writing beforehand.",
       visual: "pricing-cards",
