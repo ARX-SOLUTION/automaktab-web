@@ -135,3 +135,23 @@ Student and role narratives pair readable chapters with one sticky preview at 10
 - **Don't** render CRM captures on this public landing or imply that synthetic examples are live records.
 - **Don't** add gradients, stock decoration, autoplay loops, scroll jacking or new integrations without a new brief.
 - **Don't** turn legacy glyphs or redundant category eyebrows into reusable design primitives.
+
+## Taste rules from corrections
+
+### Copy
+
+- **A marketing page contains only the main sections. It never ships as a generic template with too much text.**
+  Why: the site looked like slop, was hard to look at, and had far too much text.
+  <!-- 2026-12-26: "webste slop bo'yib yotibdi ve judda ko'rimsiz matn ko'p!" and "15 ta page bo'lishi kerak emas! asosiy qismlarni qil!" -->
+
+### Layout
+
+- **Landing hierarchy, typography, color, and spacing stay in one system. Do not add decoration. Each decision has to make the product easier to understand.**
+  Why: good design is not about adding more.
+  <!-- 2026-12-26: professional landing post, "shunaqa qilib version 4 ni tayyorla!" -->
+
+### Shapes
+
+- **A particle-scene car reads as a learner sedan. It never uses a toy car with a dome roof and a hook at the back.**
+  Why, inferred: the earlier drawing looked like a toy. Not yet confirmed.
+  <!-- 2026-12-26: "HA DAVOM ET MOSHINA YOQMAYAPTI" -->
