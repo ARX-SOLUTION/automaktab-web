@@ -1,4 +1,4 @@
-@import "@autodrive/design-tokens/tokens.css";
+@import "./tokens.css";
 @import "tailwindcss";
 
 /* The public site is light-only (<meta name="color-scheme" content="light">).

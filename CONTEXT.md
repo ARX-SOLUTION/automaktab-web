@@ -22,7 +22,7 @@ Public product examples are authored HTML/SVG GSAP scenes with localized synthet
 
 The landing opens with an owner-focused finance preview (`FinancePreview.tsx`). Its typed locale copy lives in `src/content/finance-preview.ts`; its immutable sample ledger lives in `finance-preview-model.ts`. Filters and sample payments affect local component state only. Keep the demo and school trial CTAs before the preview on narrow screens and in the DOM. The existing consolidation scene sits in the following workflow section; owner shortcuts scroll to the requested student-journey chapter. The pricing navigation label describes price and trial without promising a free trial or inventing a fixed price. Preview analytics records the existing privacy-safe event envelope, never sample names or amounts.
 
-Shared primitives remain in `@autodrive/design-tokens/tokens.css`; local public tokens and `next/font` variables implement this approved visual direction. Do not import the package's Tailwind v3 preset into this Tailwind v4 site.
+Design primitives are owned locally in `src/app/tokens.css`; local public tokens and `next/font` variables implement this approved visual direction. This Tailwind v4 site uses its existing `@theme` configuration in `src/app/globals.css`.
 
 ## Localization
 
