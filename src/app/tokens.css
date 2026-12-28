@@ -5,7 +5,7 @@
  * Both light and dark modes exposed as HSL components so Tailwind can wrap
  * them with `hsl(var(--token) / <alpha-value>)`.
  *
- * Do NOT edit per repo — change here, bump version, update consumers.
+ * Locally maintained; declarations preserved from commit b8210edfadb1abc720108389c793161cc8382013.
  */
 
 :root {
