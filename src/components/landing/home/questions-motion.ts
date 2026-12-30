@@ -114,6 +114,7 @@ export function startQuestions(section: HTMLElement) {
           gsap.set(acts[before], { opacity: 0, overwrite: true });
           films[before].pause(0);
         }
+        acts[0].classList.remove("on");
         acts[after].classList.add("on");
         gsap.fromTo(acts[after], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none", overwrite: true });
         topics.forEach((topic, index) => {
@@ -193,6 +194,15 @@ export function startQuestions(section: HTMLElement) {
     ScrollTrigger.refresh();
   }
 
+  /**
+   * Keeps the pinned height while fonts load for a reader who is already past the start, after a reload or a
+   * language change. Without it the page gets shorter for a moment and moves under them.
+   */
+  function reserve() {
+    const pinned = fits();
+    section.classList.toggle("held", pinned && section.getBoundingClientRect().top < 0);
+  }
+
   /** A topic in the rail opens its answer. */
   function jump(event: MouseEvent) {
     const button = (event.target as HTMLElement).closest("button");
@@ -217,6 +227,7 @@ export function startQuestions(section: HTMLElement) {
   rail.addEventListener("click", jump);
   stage.addEventListener("focusin", reveal);
   window.addEventListener("resize", onResize);
+  reserve();
   document.fonts.ready.then(arrange);
 
   return () => {

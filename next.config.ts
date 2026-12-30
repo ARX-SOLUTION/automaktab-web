@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./src/i18n/config";
 
 function collectorCspOrigin(): string {
   try {
@@ -52,6 +53,18 @@ const nextConfig: NextConfig = {
         source: "/uz/:path*",
         destination: "/:path*",
         permanent: true,
+      },
+    ];
+  },
+  // Unprefixed addresses are Uzbek and are served from the internal /uz tree,
+  // so all three languages share one root layout and switch without a reload.
+  // Next applies the redirects above before these, so /uz -> / cannot loop.
+  async rewrites() {
+    return [
+      { source: "/", destination: `/${DEFAULT_LOCALE}` },
+      {
+        source: `/:path((?!(?:${SUPPORTED_LOCALES.join("|")}|api|_next)(?:/|$)).+)`,
+        destination: `/${DEFAULT_LOCALE}/:path`,
       },
     ];
   },
