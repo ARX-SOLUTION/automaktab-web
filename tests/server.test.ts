@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
-import { createServer, type Server } from "node:http";
+import { createServer, get, type IncomingMessage, type Server } from "node:http";
 import path from "node:path";
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
 import { buildLocaleAlternates } from "@/lib/locale-metadata";
@@ -477,6 +477,15 @@ describe("GET /uz (must not exist as a duplicate of the unprefixed root)", () =>
     });
     expect(res.status).toBe(308);
     expect(res.headers.get("location")).toBe("/opengraph-image");
+  });
+});
+
+describe.each(["avtodrive.uz", "automaktabuz.vercel.app"])("GET on %s (copy of the site)", (host) => {
+  it.each(["/", "/ru/pricing", "/sitemap.xml"])("redirects %s to the same page on automaktab.uz", async (route) => {
+    const [res] = (await once(get(`${BASE_URL}${route}`, { headers: { host } }), "response")) as [IncomingMessage];
+    res.resume();
+    expect(res.statusCode).toBe(308);
+    expect(new URL(res.headers.location!).href).toBe(`https://automaktab.uz${route}`);
   });
 });
 

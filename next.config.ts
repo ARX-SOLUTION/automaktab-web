@@ -42,8 +42,16 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  // The other domains on this Vercel project are full copies that Google
+  // ranks instead of automaktab.uz, so each page goes to its original.
   async redirects() {
     return [
+      ...["avtodrive.uz", "automaktabuz.vercel.app"].map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://automaktab.uz/:path*",
+        permanent: true,
+      })),
       {
         source: "/uz",
         destination: "/",

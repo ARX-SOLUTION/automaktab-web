@@ -28,8 +28,8 @@ export const SEO_RELATED_PAGE_IDS = [
 ] as const satisfies readonly SeoPageId[];
 
 /**
- * Answer-first detail pages (REPORT §13.3). Not in the header/footer menus;
- * reached through `related` links on feature pages, the sitemap and llms.txt.
+ * Answer-first detail pages (REPORT §13.3). In the footer after the main ones,
+ * and in `related` links on feature pages, the sitemap and llms.txt.
  */
 export const SEO_DETAIL_PAGE_IDS = [
   "driving",
@@ -992,7 +992,7 @@ export const SEO_PAGES: Record<
   pricing: {
     uz: {
       segments: ["pricing"],
-      title: "Tariflar | automaktab.uz",
+      title: "Tariflar: avtomaktab dasturi narxi va sinov | automaktab.uz",
       description:
         "Namuna demoni oching. Maktabingiz uchun 14 kunlik sinov, narx va cheklovlarni boshlashdan oldin yozma kelishing.",
       keywords: ["avtomaktab CRM narxi", "avtomaktab tariflari", "boshqaruv tizimi narxi"],
@@ -1011,7 +1011,7 @@ export const SEO_PAGES: Record<
         {
           question: "Demo bilan sinovning farqi nima?",
           answer:
-            "Demo namuna ma’lumotlari bilan ishlaydi va telefon raqamisiz ochiladi. Sinovda maktabingiz ma’lumotlari bilan 14 kun ishlaysiz.",
+            "Demo namuna ma’lumotlari bilan ishlaydi, parolini ariza qoldirsangiz aytamiz. Sinovda maktabingiz ma’lumotlari bilan 14 kun ishlaysiz.",
         },
         {
           question: "Sinovdan keyin nima bo‘ladi?",
@@ -1029,7 +1029,7 @@ export const SEO_PAGES: Record<
     },
     ru: {
       segments: ["pricing"],
-      title: "Тарифы и пробный период | automaktab.uz",
+      title: "Тарифы и цена программы для автошколы | automaktab.uz",
       description:
         "Откройте демо. Цену и ограничения 14-дневного пробного периода для вашей автошколы согласуем письменно до начала.",
       keywords: ["стоимость CRM для автошколы", "тарифы автошколы", "цена системы управления"],
@@ -1048,7 +1048,7 @@ export const SEO_PAGES: Record<
         {
           question: "Чем демо отличается от пробного периода?",
           answer:
-            "Демо работает на вымышленных данных и открывается без номера телефона. В пробный период вы 14 дней работаете на данных своей школы.",
+            "Демо работает на вымышленных данных, пароль сообщим по заявке. В пробный период вы 14 дней работаете на данных своей школы.",
         },
         {
           question: "Что после пробного периода?",
@@ -1066,7 +1066,7 @@ export const SEO_PAGES: Record<
     },
     en: {
       segments: ["pricing"],
-      title: "Pricing and trial terms | automaktab.uz",
+      title: "Pricing for driving school software | automaktab.uz",
       description:
         "Explore the demo. Agree on pricing and limits for a 14-day trial with your school’s data in writing before starting.",
       keywords: ["driving school CRM pricing", "driving school management pricing", "14-day school trial"],
@@ -1085,7 +1085,7 @@ export const SEO_PAGES: Record<
         {
           question: "How is the demo different from the trial?",
           answer:
-            "The demo uses sample data and opens without your phone number. The trial runs for 14 days with your school’s data.",
+            "The demo uses sample data, and we give you the password on request. The trial runs for 14 days with your school’s data.",
         },
         {
           question: "What happens after the trial?",

@@ -53,7 +53,7 @@ const OTHER_FEATURES = [
 // Uzbek FAQ answers for AI search, written only from facts the site states.
 const FAQ_UZ: ReadonlyArray<readonly [string, string]> = [
   ["automaktab.uz nima?", "O‘zbekistondagi avtomaktablar uchun CRM. Filiallar, o‘quvchilar, to‘lov va qarzdorlik, guruh va jadval, davomat, amaliy haydash va hisobotlar bitta tizimda yuritiladi."],
-  ["Avtomaktab CRM narxi qancha?", "Narx filiallar va o‘quvchilar soniga qarab yozma taklifda beriladi. Maktabingiz ma’lumotlari bilan 14 kunlik sinov bor. Demoni telefon raqamisiz ochish mumkin."],
+  ["Avtomaktab CRM narxi qancha?", "Narx filiallar va o‘quvchilar soniga qarab yozma taklifda beriladi. Maktabingiz ma’lumotlari bilan 14 kunlik sinov bor. Demo parolini ariza qoldirsangiz aytamiz."],
   ["O‘quvchilarning qarzdorligini qanday ko‘raman?", "Har bir o‘quvchi kartasida to‘lov tarixi va qolgan qarz turadi. Qarzdorlarni filial va guruh bo‘yicha topish mumkin."],
   ["Amaliy haydash soatlari hisoblanadimi?", "Ha. O‘tilgan va qolgan daqiqalar hamda instruktor tasdig‘i qayd etiladi."],
   ["Bir nechta filialni boshqarsa bo‘ladimi?", "Ha. Rahbar barcha filiallar tushumi va qarzdorligini bir panelda solishtiradi."],
@@ -103,7 +103,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Pricing and trial",
     "",
-    `- [Pricing](${seoUrl("pricing", "en")}): ${SEO_PAGES.pricing.en.description} Demo with sample data, no phone number required.`,
+    `- [Pricing](${seoUrl("pricing", "en")}): ${SEO_PAGES.pricing.en.description} Demo with sample data; the password is given on request.`,
     "",
   ];
 

@@ -6,7 +6,7 @@ import { contentUz } from "@/content/uz";
 import { contentRu } from "@/content/ru";
 import { contentEn } from "@/content/en";
 import { isLocale, type Locale } from "@/i18n/config";
-import { SEO_RELATED_PAGE_IDS, SEO_LEGAL_PAGE_IDS, SEO_PAGES, getSeoPagePath } from "@/config/seo-pages";
+import { SEO_DETAIL_PAGE_IDS, SEO_RELATED_PAGE_IDS, SEO_LEGAL_PAGE_IDS, SEO_PAGES, getSeoPagePath } from "@/config/seo-pages";
 
 export interface SiteFooterProps {
   content?: LandingContent["footer"];
@@ -41,7 +41,7 @@ export default function SiteFooter({
           </nav>
           <nav aria-label={pageLocale === "ru" ? "Возможности" : pageLocale === "en" ? "Features" : "Imkoniyatlar"} className="footer-links">
             <h3>{pageLocale === "ru" ? "Возможности" : pageLocale === "en" ? "Features" : "Imkoniyatlar"}</h3>
-            {SEO_RELATED_PAGE_IDS.map((id) => (
+            {[...SEO_RELATED_PAGE_IDS, ...SEO_DETAIL_PAGE_IDS].map((id) => (
               <Link key={id} href={getSeoPagePath(id, pageLocale)}>{SEO_PAGES[id][pageLocale].eyebrow}</Link>
             ))}
           </nav>

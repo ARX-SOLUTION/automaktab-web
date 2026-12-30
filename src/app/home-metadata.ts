@@ -21,17 +21,17 @@ const SEO_METADATA: Record<
   { title: string; description: string }
 > = {
   uz: {
-    title: "Avtomaktab CRM va boshqaruv tizimi | automaktab.uz",
+    title: "Avtomaktab CRM dasturi va boshqaruv tizimi | automaktab.uz",
     description:
       "O‘quvchilar, to‘lovlar, qarzdorlik, dars jadvali va davomatni bir joyda boshqaring. Filiallar holatini ko‘ring va demoni ochib sinang.",
   },
   ru: {
-    title: "CRM для автошколы и система управления | automaktab.uz",
+    title: "Программа и CRM для автошколы в Узбекистане | automaktab.uz",
     description:
       "Ведите учёт курсантов, оплат и задолженности. Планируйте занятия и отмечайте посещаемость в одной системе. Попробуйте демо.",
   },
   en: {
-    title: "Driving school CRM and management | automaktab.uz",
+    title: "Driving school CRM and management software | automaktab.uz",
     description:
       "Manage students, payments, debt, schedules and attendance in one system. Compare branch results and try the demo.",
   },
