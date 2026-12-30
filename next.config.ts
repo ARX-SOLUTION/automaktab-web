@@ -67,14 +67,18 @@ const nextConfig: NextConfig = {
   // Unprefixed addresses are Uzbek and are served from the internal /uz tree,
   // so all three languages share one root layout and switch without a reload.
   // Next applies the redirects above before these, so /uz -> / cannot loop.
+  // "/" has to be a beforeFiles rule: as a plain one, Vercel answers the
+  // router's data request for "/" with HTML and the browser reloads the page.
   async rewrites() {
-    return [
-      { source: "/", destination: `/${DEFAULT_LOCALE}` },
-      {
-        source: `/:path((?!(?:${SUPPORTED_LOCALES.join("|")}|api|_next)(?:/|$)).+)`,
-        destination: `/${DEFAULT_LOCALE}/:path`,
-      },
-    ];
+    return {
+      beforeFiles: [{ source: "/", destination: `/${DEFAULT_LOCALE}` }],
+      afterFiles: [
+        {
+          source: `/:path((?!(?:${SUPPORTED_LOCALES.join("|")}|api|_next)(?:/|$)).+)`,
+          destination: `/${DEFAULT_LOCALE}/:path`,
+        },
+      ],
+    };
   },
   async headers() {
     return [
