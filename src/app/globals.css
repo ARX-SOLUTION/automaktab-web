@@ -583,7 +583,8 @@ body { scrollbar-color: var(--c-sand-400) var(--c-paper); }
   border-radius: var(--r-l);
 }
 
-@media (max-width: 767.98px) {
+/* Keep the fixed side tracks from squeezing the title at enlarged browser font sizes. */
+@media (max-width: 767.98px), (max-width: 44em) {
   .blog-index-list > li { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem; }
 }
 
@@ -601,6 +602,7 @@ body { scrollbar-color: var(--c-sand-400) var(--c-paper); }
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .blog-index-list h2 a {
