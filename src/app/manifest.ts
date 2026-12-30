@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Avtomaktablar uchun boshqaruv tizimi. To‘lov, jadval va davomat bir joyda.",
     start_url: "/",
     display: "standalone",
-    background_color: "#08140F",
-    theme_color: "#08140F",
+    background_color: "#FFFFFF",
+    theme_color: "#FFFFFF",
     lang: "uz",
     icons: [
       {

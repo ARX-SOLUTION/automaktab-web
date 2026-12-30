@@ -25,20 +25,12 @@ export default function SiteFooter({
   return (
     <footer className="site-footer">
       <div className="landing-container">
-        <div className="footer-landmark">
-          <p>{content.tagline}</p>
-          <svg className="footer-roads" viewBox="0 0 720 190" fill="none" aria-hidden="true">
-            <path d="M10 24 H164 Q216 24 216 76 V104 Q216 144 264 144 H710" />
-            <path d="M10 42 H146 Q198 42 198 94 V122 Q198 162 264 162 H710" />
-            <path d="M10 112 H142 Q178 112 210 128 L258 152 H710" className="footer-road-center" />
-            <path d="M10 170 H146 Q198 170 228 156 L254 144" />
-            <path d="M10 188 H164 Q216 188 246 172 L272 162" />
-            <circle cx="10" cy="33" r="5" /><circle cx="10" cy="112" r="5" /><circle cx="10" cy="179" r="5" />
-          </svg>
-        </div>
-        <a href={pageLocale === "uz" ? "/" : `/${pageLocale}`} className="footer-wordmark">automaktab<span>.uz</span></a>
+        <a href={home} className="footer-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG gains nothing from the optimiser */}
+          <img src="/images/logo-lockup.svg" alt="automaktab.uz" width={155} height={28} />
+          <span>{content.tagline}</span>
+        </a>
       <div className="footer-grid">
-
         <div className="footer-navigation">
           <nav aria-label={content.tagline} className="footer-links">
             <h3>automaktab.uz</h3>

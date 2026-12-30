@@ -3,7 +3,7 @@ import type { LandingContent } from "@/content/uz";
 
 /** Practical-driving preview card, shared by the homepage journey and the practical-driving page. */
 export default function DrivingCard({ content, sampleLabel }: {
-  content: LandingContent["journey"]["previews"]["driving"];
+  content: LandingContent["scenes"]["driving"];
   sampleLabel: string;
 }) {
   return (
@@ -15,7 +15,7 @@ export default function DrivingCard({ content, sampleLabel }: {
         <DemoBadge label={sampleLabel} />
       </div>
       <div className="flex flex-wrap items-baseline gap-2">
-        <span className="font-display font-extrabold text-[64px] leading-none text-ink">
+        <span className="font-display font-semibold text-[64px] leading-none text-ink">
           600
         </span>
         <span className="font-display font-bold text-[26px] text-muted">
@@ -28,7 +28,7 @@ export default function DrivingCard({ content, sampleLabel }: {
           className="w-1/2 h-full"
           style={{
             background:
-              "var(--c-amber-500)",
+              "var(--c-accent)",
           }}
         />
       </div>

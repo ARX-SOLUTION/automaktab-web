@@ -12,19 +12,19 @@ AutoMaktab is a driving-school management platform for owners, branch managers, 
 
 ## Operating context
 
-School work is often spread across Telegram groups, Excel sheets and paper records. The requested animation explains bringing these workflows into one platform. It is a visual explanation, not a claim that messages, files or paper are automatically imported.
+School work is often spread across Telegram groups, Excel sheets and paper records. The home page contrasts a verbal answer with the program's window. It does not claim that messages, files or paper are imported automatically.
 
 ## Capabilities and constraints
 
-The public marketing site lives here; the authenticated CRM is a separate application at app.automaktab.uz. Keep Uzbek, Russian and English routes, localized metadata, accessible navigation, demo tracking, trial form validation and request handling. A demo uses sample data. A trial uses the school's data for 30 days with terms agreed in writing; it is not advertised as free. Import terms and GPS connectivity are not presumed.
+The public marketing site lives here; the authenticated CRM is a separate application at app.automaktab.uz. Keep Uzbek, Russian and English routes, localized metadata, accessible navigation, demo tracking, trial form validation and request handling. A demo uses sample data. A trial uses the school's data for 14 days with terms agreed in writing; it is not advertised as free. Import terms and GPS connectivity are not presumed.
 
-Daily opt-in Telegram reports contain yesterday's revenue and new student count at 08:00 Tashkent time: company totals for the owner and the manager's own branch. The landing's three-branch breakdown is explicitly an illustrative preview; it is not advertised as the current Telegram payload. Its aggregate is computed from numeric sample branch rows.
+Daily opt-in Telegram reports contain yesterday's revenue and new student count at 08:00 Tashkent time: company totals for the owner and the manager's own branch. The home page shows the report with these two totals only; the branch comparison beside it is a view in the program, not part of the Telegram message.
 
 Verified public examples show lead stages, assignee, source, follow-up and conversion; vehicle assignment, maintenance, insurance documents and fuel records; theory/practice schedules, attendance and configurable internal school tests. Internal tests are distinct from state exams. State sync and bank integration remain planned.
 
 ## Brand commitments
 
-Use automaktab.uz and the brand palette from Notion's “02 — Vizual identika”. The user requested Duolingo-inspired approachable typography, rounded controls and tactile interaction, plus a Pluto-inspired consolidation animation. Public product demonstrations use authored HTML/SVG motion scenes with localized synthetic-data labels. Do not render CRM screenshots or invent customer statistics, testimonials or working integrations. Existing screenshot assets remain available but unused by the landing page.
+Use automaktab.uz and the logo files in `public/images/logo-*.svg`. The visual direction is in `DESIGN.md`. Public product demonstrations are authored HTML and SVG scenes with invented data. Do not render CRM screenshots or invent customer statistics, testimonials or working integrations. Existing screenshot assets remain available but unused by the landing page.
 
 ## Evidence on hand
 

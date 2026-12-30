@@ -1,6 +1,6 @@
 import DrivingCard from "@/components/landing/DrivingCard";
 import MorningReportWidget from "@/components/landing/MorningReportWidget";
-import { PricingPlans } from "@/components/landing/PricingCards";
+import PricingPlans from "@/components/landing/PricingPlans";
 import ProductScene from "@/components/landing/ProductScene";
 import { getLandingConfig } from "@/config/landing-config";
 import type { SeoVisualId } from "@/config/seo-pages";
@@ -25,7 +25,7 @@ export default function SeoVisual({ id, locale }: { id: SeoVisualId; locale: Loc
   if (id === "driving-card") {
     return (
       <div className="seo-visual">
-        <DrivingCard content={content.journey.previews.driving} sampleLabel={content.scenes.sampleLabel} />
+        <DrivingCard content={content.scenes.driving} sampleLabel={content.scenes.sampleLabel} />
       </div>
     );
   }

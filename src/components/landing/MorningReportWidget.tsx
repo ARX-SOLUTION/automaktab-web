@@ -57,7 +57,7 @@ export default function MorningReportWidget({ content, variant = "section" }: { 
     <section ref={root} id="morning-report" data-report-state={state} className="report-section bg-paper" {...(variant === "card" ? { "aria-label": content.headerTitle } : { "aria-labelledby": "morning-report-heading" })}>
       <div className={`landing-container report-layout${variant === "card" ? " report-layout-card" : ""}`}>
         {variant === "section" && <div className="report-intro">
-          <h2 id="morning-report-heading" className="m-0 font-display font-extrabold text-ink [text-wrap:balance]">{content.title}<span className="text-forest-600">{content.titleAccent}</span></h2>
+          <h2 id="morning-report-heading" className="m-0 font-display font-semibold text-ink [text-wrap:balance]">{content.title}<span className="text-accent">{content.titleAccent}</span></h2>
           <ul>{content.bullets.map((bullet) => <li key={bullet}><Check size={20} aria-hidden="true" />{bullet}</li>)}</ul>
           <a href="#tariflar" className="action-secondary">{content.ctaButton}</a>
           <span className="report-trial-note">{content.trialNote}</span>

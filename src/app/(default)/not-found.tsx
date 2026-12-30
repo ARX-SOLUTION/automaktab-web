@@ -10,19 +10,19 @@ const COPY: Record<Locale, NotFoundCopy> = {
     title: "Sahifa topilmadi",
     body: "Bu sahifa yo‘q yoki boshqa manzilga ko‘chirilgan.",
     home: "Bosh sahifaga qaytish",
-    demo: "Demoni ochish",
+    demo: "Demoni ko‘rish",
   },
   ru: {
     title: "Страница не найдена",
     body: "Запрошенная страница не существует или была перемещена.",
     home: "Вернуться на главную",
-    demo: "Открыть демо",
+    demo: "Посмотреть демо",
   },
   en: {
     title: "Page not found",
     body: "The page you're looking for doesn't exist or has moved.",
     home: "Back to homepage",
-    demo: "Open demo",
+    demo: "See the demo",
   },
 };
 

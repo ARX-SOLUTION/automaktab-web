@@ -159,22 +159,22 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
           <span>{copy.eyebrow}</span>
         </p>
 
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl text-[#0B2B1F] dark:text-white font-display uppercase">
+        <h1 className="text-3xl font-semibold tracking-[-.03em] sm:text-5xl text-ink font-display">
           {copy.title}
         </h1>
 
-        <p className="text-base text-[#36453D] dark:text-[#B9C9BF] leading-relaxed max-w-2xl font-body">
+        <p className="text-base text-body-2 leading-relaxed max-w-2xl font-body">
           {copy.description}
         </p>
 
         {/* Demo Data Notice (Audit compliance: C-5 & R-17) */}
-        <div className="flex items-center gap-2 text-xs font-body text-[#36453D] dark:text-[#B9C9BF] bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[rgba(0,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] rounded-[6px] px-3 py-1.5 w-fit">
+        <div className="flex items-center gap-2 text-xs font-body text-body-2 bg-[rgba(0,0,0,0.03)] border border-[rgba(0,0,0,0.08)] rounded-[6px] px-3 py-1.5 w-fit">
           <span className="text-warn-text font-bold" aria-hidden="true">i</span>
           <span>{copy.demoNotice}</span>
         </div>
 
         {/* Filter Bar */}
-        <div className="pt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(0,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] pb-4">
+        <div className="pt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(0,0,0,0.08)] pb-4">
           {/* Category Tabs: R-06 (site body font instead of generic mono) */}
           <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label={copy.title}>
             <button
@@ -182,10 +182,10 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
               role="tab"
               aria-selected={selectedCategory === 'all'}
               onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] ${
+              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedCategory === 'all'
-                  ? 'bg-[#E8A317] text-[#0B2B1F] shadow-sm'
-                  : 'bg-[rgba(0,0,0,0.04)] dark:bg-[rgba(255,255,255,0.06)] text-[#36453D] dark:text-[#B9C9BF] hover:bg-[rgba(0,0,0,0.08)]'
+                  ? 'bg-ink text-white'
+                  : 'bg-[rgba(0,0,0,0.04)] text-body-2 hover:bg-[rgba(0,0,0,0.08)]'
               }`}
             >
               {copy.filterAll}
@@ -196,10 +196,10 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
               role="tab"
               aria-selected={selectedCategory === 'feature'}
               onClick={() => setSelectedCategory('feature')}
-              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] ${
+              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedCategory === 'feature'
-                  ? 'bg-[#E8A317] text-[#0B2B1F] shadow-sm'
-                  : 'bg-[rgba(0,0,0,0.04)] dark:bg-[rgba(255,255,255,0.06)] text-[#36453D] dark:text-[#B9C9BF] hover:bg-[rgba(0,0,0,0.08)]'
+                  ? 'bg-ink text-white'
+                  : 'bg-[rgba(0,0,0,0.04)] text-body-2 hover:bg-[rgba(0,0,0,0.08)]'
               }`}
             >
               {copy.filterFeatures}
@@ -210,10 +210,10 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
               role="tab"
               aria-selected={selectedCategory === 'improvement'}
               onClick={() => setSelectedCategory('improvement')}
-              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] ${
+              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedCategory === 'improvement'
-                  ? 'bg-[#E8A317] text-[#0B2B1F] shadow-sm'
-                  : 'bg-[rgba(0,0,0,0.04)] dark:bg-[rgba(255,255,255,0.06)] text-[#36453D] dark:text-[#B9C9BF] hover:bg-[rgba(0,0,0,0.08)]'
+                  ? 'bg-ink text-white'
+                  : 'bg-[rgba(0,0,0,0.04)] text-body-2 hover:bg-[rgba(0,0,0,0.08)]'
               }`}
             >
               {copy.filterImprovements}
@@ -224,10 +224,10 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
               role="tab"
               aria-selected={selectedCategory === 'fix'}
               onClick={() => setSelectedCategory('fix')}
-              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] ${
+              className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold font-body transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedCategory === 'fix'
-                  ? 'bg-[#E8A317] text-[#0B2B1F] shadow-sm'
-                  : 'bg-[rgba(0,0,0,0.04)] dark:bg-[rgba(255,255,255,0.06)] text-[#36453D] dark:text-[#B9C9BF] hover:bg-[rgba(0,0,0,0.08)]'
+                  ? 'bg-ink text-white'
+                  : 'bg-[rgba(0,0,0,0.04)] text-body-2 hover:bg-[rgba(0,0,0,0.08)]'
               }`}
             >
               {copy.filterFixes}
@@ -243,7 +243,7 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={copy.searchPlaceholder}
                 aria-label={copy.searchPlaceholder}
-                className="h-11 sm:h-8 w-44 sm:w-52 rounded-[6px] border border-[rgba(0,0,0,0.12)] dark:border-[rgba(255,255,255,0.12)] bg-transparent px-3 text-base sm:text-xs placeholder:text-[#5A6660] dark:placeholder:text-[#B9C9BF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] text-[#14211A] dark:text-white font-body"
+                className="h-11 sm:h-8 w-44 sm:w-52 rounded-[6px] border border-[rgba(0,0,0,0.12)] bg-transparent px-3 text-base sm:text-xs placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink font-body"
               />
             </div>
 
@@ -251,27 +251,27 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
               value={selectedPillar}
               aria-label={copy.allPillars}
               onChange={(e) => setSelectedPillar(e.target.value as ProductPillar | 'all')}
-              className="h-11 sm:h-8 min-w-0 max-w-full rounded-[6px] border border-[rgba(0,0,0,0.12)] dark:border-[rgba(255,255,255,0.12)] bg-transparent px-2.5 text-base sm:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] text-[#14211A] dark:text-white font-body"
+              className="h-11 sm:h-8 min-w-0 max-w-full rounded-[6px] border border-[rgba(0,0,0,0.12)] bg-transparent px-2.5 text-base sm:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink font-body"
             >
-              <option value="all" className="bg-[#0B2B1F] text-white">
+              <option value="all" className="bg-ink text-white">
                 {copy.allPillars}
               </option>
-              <option value="fleet" className="bg-[#0B2B1F] text-white">
+              <option value="fleet" className="bg-ink text-white">
                 {pillarLabels.fleet}
               </option>
-              <option value="finance" className="bg-[#0B2B1F] text-white">
+              <option value="finance" className="bg-ink text-white">
                 {pillarLabels.finance}
               </option>
-              <option value="schedule" className="bg-[#0B2B1F] text-white">
+              <option value="schedule" className="bg-ink text-white">
                 {pillarLabels.schedule}
               </option>
-              <option value="attendance" className="bg-[#0B2B1F] text-white">
+              <option value="attendance" className="bg-ink text-white">
                 {pillarLabels.attendance}
               </option>
-              <option value="compliance" className="bg-[#0B2B1F] text-white">
+              <option value="compliance" className="bg-ink text-white">
                 {pillarLabels.compliance}
               </option>
-              <option value="crm" className="bg-[#0B2B1F] text-white">
+              <option value="crm" className="bg-ink text-white">
                 {pillarLabels.crm}
               </option>
             </select>
@@ -282,7 +282,7 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
       {/* Main Content Layout with Linear Right Table of Contents */}
       <div className="flex gap-10 xl:gap-14 items-start">
         {/* Left Timeline Section (Mobile: left-3 spine; Desktop: left-[13.5rem]) */}
-        <div className="flex-1 min-w-0 relative space-y-14 pl-6 md:pl-0 before:block before:absolute before:left-2 md:before:left-[13.5rem] before:top-4 before:bottom-4 before:w-[2px] before:bg-gradient-to-b before:from-[#E8A317] before:via-[rgba(0,0,0,0.1)] dark:before:via-[rgba(255,255,255,0.1)] before:to-transparent">
+        <div className="flex-1 min-w-0 relative space-y-14 pl-6 md:pl-0 before:block before:absolute before:left-2 md:before:left-[13.5rem] before:top-4 before:bottom-4 before:w-[2px] before:bg-gradient-to-b before:from-accent before:via-[rgba(0,0,0,0.1)] before:to-transparent">
           {filteredItems.map((item) => {
             const itemTitle = item.title[locale];
             const itemExcerpt = item.excerpt[locale];
@@ -304,50 +304,50 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                   {/* Linear Spine Node: Desktop */}
                   <div
                     aria-hidden="true"
-                    className="hidden md:flex absolute -right-[1.9rem] top-2 z-10 h-4 w-4 items-center justify-center rounded-full border-2 border-[#E8A317] bg-[#FFFCF6] dark:bg-[#07201A] shadow-sm"
+                    className="hidden md:flex absolute -right-[1.9rem] top-2 z-10 h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper shadow-sm"
                   >
                     {isLatest ? (
                       <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8A317] opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E8A317]" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
                       </span>
                     ) : (
-                      <div className="h-1.5 w-1.5 rounded-full bg-[#E8A317]" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-accent" />
                     )}
                   </div>
 
                   {/* Spine Node: Mobile */}
                   <div
                     aria-hidden="true"
-                    className="md:hidden absolute -left-[1.85rem] top-1 z-10 h-3 w-3 rounded-full border-2 border-[#E8A317] bg-[#FFFCF6] dark:bg-[#07201A]"
+                    className="md:hidden absolute -left-[1.85rem] top-1 z-10 h-3 w-3 rounded-full border-2 border-accent bg-paper"
                   />
 
                   <div className="md:sticky md:top-28 space-y-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-bold text-[#0B2B1F] dark:text-white bg-[#E8A317]/15 border border-[#E8A317]/30 px-2.5 py-0.5 rounded-[6px]">
+                      <span className="font-mono text-sm font-bold text-ink bg-accent/15 border border-accent/30 px-2.5 py-0.5 rounded-[6px]">
                         {item.version}
                       </span>
                       {item.isPlanned ? (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider font-body bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA] border border-[#3B82F6]/30 px-2 py-0.5 rounded-[4px]">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider font-body bg-accent/20 text-accent border border-accent/30 px-2 py-0.5 rounded-[4px]">
                           {copy.plannedBadge}
                         </span>
                       ) : isLatest ? (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider font-body bg-[#0E6B43]/20 text-[#0E6B43] dark:text-[#C6FF3D] border border-[#0E6B43]/30 px-2 py-0.5 rounded-[4px]">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider font-body bg-accent/20 text-accent border border-accent/30 px-2 py-0.5 rounded-[4px]">
                           {copy.latestBadge}
                         </span>
                       ) : null}
                     </div>
 
-                    <div className="text-xs text-[#36453D] dark:text-[#B9C9BF] font-mono">
+                    <div className="text-xs text-body-2 font-mono">
                       <time dateTime={item.releaseDate}>{item.releaseDate}</time>
                     </div>
 
-                    <div className="text-xs text-[#36453D] dark:text-[#B9C9BF] font-body">
+                    <div className="text-xs text-body-2 font-body">
                       <span>{authorRole}</span>
                     </div>
 
                     <div className="flex items-center gap-2 pt-0.5">
-                      <span className="inline-block text-[11px] font-medium font-body text-[#36453D] dark:text-[#B9C9BF] border border-[rgba(0,0,0,0.1)] dark:border-[rgba(255,255,255,0.1)] px-2 py-0.5 rounded-[4px]">
+                      <span className="inline-block text-[11px] font-medium font-body text-body-2 border border-[rgba(0,0,0,0.1)] px-2 py-0.5 rounded-[4px]">
                         {pillarLabels[item.pillar]}
                       </span>
 
@@ -357,12 +357,12 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                         onClick={() => handleCopyLink(item.id)}
                         title={copy.copyLink}
                         aria-label={`${copy.copyLink}: ${item.version}`}
-                        className="h-6 w-6 flex items-center justify-center rounded text-xs text-[#36453D] hover:text-[#E8A317] dark:text-[#9DB5A7] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317]"
+                        className="h-6 w-6 flex items-center justify-center rounded text-xs text-body-2 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         {isCopied ? (
-                          <span className="text-[10px] text-[#0E6B43] font-mono">{copy.linkCopied}</span>
+                          <span className="text-[10px] text-accent font-mono">{copy.linkCopied}</span>
                         ) : (
-                          <span className="font-mono text-xs text-[#5A6660] dark:text-[#9DB5A7]">#</span>
+                          <span className="font-mono text-xs text-muted">#</span>
                         )}
                       </button>
                     </div>
@@ -371,27 +371,27 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
 
                 {/* Right Column: Glass Content Body */}
                 <div className="flex-1 min-w-0">
-                  <GlassPanel className="p-5 sm:p-7 space-y-5 transition-all duration-200 group-hover:border-[#E8A317]/40 shadow-sm">
+                  <GlassPanel className="p-5 sm:p-7 space-y-5 transition-all duration-200 group-hover:border-accent/40 shadow-sm">
                     <div>
-                      <h2 className="text-2xl font-bold tracking-tight text-[#0B2B1F] dark:text-white font-display uppercase [overflow-wrap:anywhere]">
+                      <h2 className="text-2xl font-semibold tracking-tight text-ink font-display [overflow-wrap:anywhere]">
                         {itemTitle}
                       </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-[#2F3B35] dark:text-[#B9C9BF] font-body">
+                      <p className="mt-2 text-sm leading-relaxed text-[#2F3B35] font-body">
                         {itemExcerpt}
                       </p>
                     </div>
 
                     {/* Authentic Application Route Slice Frame (No toy OS dots, clean route breadcrumb) */}
-                    <div className="overflow-hidden rounded-[8px] border border-[rgba(0,0,0,0.1)] dark:border-[rgba(255,255,255,0.1)] bg-[rgba(0,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)]">
+                    <div className="overflow-hidden rounded-[8px] border border-[rgba(0,0,0,0.1)] bg-[rgba(0,0,0,0.02)]">
                       {/* Application Route Bar */}
-                      <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[rgba(0,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] px-3 py-2 bg-[rgba(0,0,0,0.02)] dark:bg-[rgba(255,255,255,0.03)]">
+                      <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[rgba(0,0,0,0.08)] px-3 py-2 bg-[rgba(0,0,0,0.02)]">
                         <div className="flex min-w-0 max-w-full items-center gap-2">
-                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#0E6B43] dark:bg-[#C6FF3D]" aria-hidden="true" />
-                          <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-[11px] text-[#36453D] dark:text-[#9DB5A7]">
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                          <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-[11px] text-body-2">
                             {item.routeHint}
                           </span>
                         </div>
-                        <span className="min-w-0 [overflow-wrap:anywhere] font-body text-[11px] font-medium text-[#0E6B43] dark:text-[#C6FF3D]">
+                        <span className="min-w-0 [overflow-wrap:anywhere] font-body text-[11px] font-medium text-accent">
                           {copy.testedBadge}
                         </span>
                       </div>
@@ -399,26 +399,26 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                       {/* Component Slice Representation */}
                       <div className="p-4 space-y-3 [overflow-wrap:anywhere] font-body">
                         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                          <span className="min-w-0 text-xs font-semibold text-[#0B2B1F] dark:text-white flex items-center gap-1.5">
-                            <span className="text-[#0E6B43] dark:text-[#C6FF3D]" aria-hidden="true">✓</span>
+                          <span className="min-w-0 text-xs font-semibold text-ink flex items-center gap-1.5">
+                            <span className="text-accent" aria-hidden="true">✓</span>
                             <span>{itemFeatures[0] || itemTitle}</span>
                           </span>
-                          <span className="text-[10px] font-mono text-[#5A6660] dark:text-[#9DB5A7]">
+                          <span className="text-[10px] font-mono text-muted">
                             {item.version}
                           </span>
                         </div>
 
                         {/* Domain-Grounded UI Slices */}
                         {item.id === 'release-2-4-0' && (
-                          <div className="grid grid-cols-2 gap-2 text-[11px] font-mono bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] p-2.5 rounded-[6px] border border-[rgba(0,0,0,0.06)]">
+                          <div className="grid grid-cols-2 gap-2 text-[11px] font-mono bg-[rgba(0,0,0,0.03)] p-2.5 rounded-[6px] border border-[rgba(0,0,0,0.06)]">
                             <div>{locale === 'ru' ? "01 A 001 AA: Бензин 42 л (483 000 сум)" : locale === 'en' ? "01 A 001 AA: Petrol 42 l (483 000 UZS)" : "01 A 001 AA: Benzin 42 l (483 000 so‘m)"}</div>
                             <div>{locale === 'ru' ? "01 A 002 AA: Метан 18 м³ (72 000 сум)" : locale === 'en' ? "01 A 002 AA: Methane 18 m³ (72 000 UZS)" : "01 A 002 AA: Metan 18 m³ (72 000 so‘m)"}</div>
-                            <div className="col-span-2 text-[#0E6B43] dark:text-[#C6FF3D]">{locale === 'ru' ? "Вождение: 1200 / 1200 минут" : locale === 'en' ? "Driving: 1200 / 1200 minutes" : "Haydash: 1200 / 1200 daqiqa"}</div>
+                            <div className="col-span-2 text-accent">{locale === 'ru' ? "Вождение: 1200 / 1200 минут" : locale === 'en' ? "Driving: 1200 / 1200 minutes" : "Haydash: 1200 / 1200 daqiqa"}</div>
                           </div>
                         )}
 
                         {item.id === 'release-2-3-1' && (
-                          <div className="grid grid-cols-3 gap-2 text-[11px] font-mono bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] p-2.5 rounded-[6px] border border-[rgba(0,0,0,0.06)]">
+                          <div className="grid grid-cols-3 gap-2 text-[11px] font-mono bg-[rgba(0,0,0,0.03)] p-2.5 rounded-[6px] border border-[rgba(0,0,0,0.06)]">
                             <div>{locale === 'ru' ? "Аренда: Оплачено" : locale === 'en' ? "Rent: Paid" : "Ijara: To‘langan"}</div>
                             <div>{locale === 'ru' ? "Коммунальные: Скоро" : locale === 'en' ? "Utilities: Due soon" : "Kommunal: To‘lov yaqin"}</div>
                             <div>{locale === 'ru' ? "Транспорт: Ожидается" : locale === 'en' ? "Transport: Pending" : "Transport: Kutilmoqda"}</div>
@@ -427,22 +427,22 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
 
                         {item.id === 'release-2-3-0' && (
                           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-                            <span className="bg-[#0E6B43]/20 text-[#0E6B43] dark:text-[#C6FF3D] px-2 py-0.5 rounded">{locale === 'ru' ? "Пришёл (18)" : locale === 'en' ? "Present (18)" : "Keldi (18)"}</span>
+                            <span className="bg-accent/20 text-accent px-2 py-0.5 rounded">{locale === 'ru' ? "Пришёл (18)" : locale === 'en' ? "Present (18)" : "Keldi (18)"}</span>
                             <span className="bg-[#E8A317]/20 text-warn-text px-2 py-0.5 rounded">{locale === 'ru' ? "Опоздал (2)" : locale === 'en' ? "Late (2)" : "Kechikdi (2)"}</span>
                             <span className="bg-[#C93B2B]/20 text-[#C93B2B] px-2 py-0.5 rounded">{locale === 'ru' ? "Не пришёл (2)" : locale === 'en' ? "Absent (2)" : "Kelmadi (2)"}</span>
-                            <span className="bg-[rgba(0,0,0,0.08)] dark:bg-[rgba(255,255,255,0.1)] px-2 py-0.5 rounded">{locale === 'ru' ? "Уваж. причина (1)" : locale === 'en' ? "Excused (1)" : "Uzrli (1)"}</span>
+                            <span className="bg-[rgba(0,0,0,0.08)] px-2 py-0.5 rounded">{locale === 'ru' ? "Уваж. причина (1)" : locale === 'en' ? "Excused (1)" : "Uzrli (1)"}</span>
                           </div>
                         )}
 
                         {item.id === 'release-2-2-0' && (
-                          <div className="grid grid-cols-2 gap-2 text-[11px] font-mono bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] p-2.5 rounded-[6px] border border-[rgba(0,0,0,0.06)]">
+                          <div className="grid grid-cols-2 gap-2 text-[11px] font-mono bg-[rgba(0,0,0,0.03)] p-2.5 rounded-[6px] border border-[rgba(0,0,0,0.06)]">
                             <div>{locale === 'ru' ? "09:00 Теория: Аудитория 2" : locale === 'en' ? "09:00 Theory: Room 2" : "09:00 Nazariya: 2-xona"}</div>
                             <div>{locale === 'ru' ? "11:00 Вождение: Cobalt #01" : locale === 'en' ? "11:00 Driving: Cobalt #01" : "11:00 Haydash: Cobalt #01"}</div>
                           </div>
                         )}
 
                         {item.id === 'release-2-1-2' && (
-                          <div className="flex min-w-0 flex-wrap items-center gap-2 text-[11px] font-mono border-t border-[rgba(0,0,0,0.06)] pt-2 text-[#5A6660] dark:text-[#9DB5A7]">
+                          <div className="flex min-w-0 flex-wrap items-center gap-2 text-[11px] font-mono border-t border-[rgba(0,0,0,0.06)] pt-2 text-muted">
                             <span>{locale === 'ru' ? "[Оплаты]" : locale === 'en' ? "[Payments]" : "[To‘lovlar]"}</span>
                             <span>{locale === 'ru' ? "[Посещаемость]" : locale === 'en' ? "[Attendance]" : "[Davomat]"}</span>
                             <span>{locale === 'ru' ? "[Экзамены]" : locale === 'en' ? "[Exams]" : "[Imtihonlar]"}</span>
@@ -451,14 +451,14 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                         )}
 
                         {item.id === 'release-2-1-0' && (
-                          <div className="flex items-center justify-between text-[11px] font-mono bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] p-2 rounded-[6px]">
+                          <div className="flex items-center justify-between text-[11px] font-mono bg-[rgba(0,0,0,0.03)] p-2 rounded-[6px]">
                             <span>{locale === 'ru' ? "Оплата: 3 500 000 сум" : locale === 'en' ? "Payment: 3 500 000 UZS" : "To‘lov: 3 500 000 so‘m"}</span>
-                            <span className="text-[#0E6B43] dark:text-[#C6FF3D]">{locale === 'ru' ? "Долг: 0 сум (Оплачено)" : locale === 'en' ? "Debt: 0 UZS (Paid in full)" : "Qarz: 0 so‘m (To‘langan)"}</span>
+                            <span className="text-accent">{locale === 'ru' ? "Долг: 0 сум (Оплачено)" : locale === 'en' ? "Debt: 0 UZS (Paid in full)" : "Qarz: 0 so‘m (To‘langan)"}</span>
                           </div>
                         )}
 
                         {item.id === 'release-2-0-0' && (
-                          <div className="flex items-center gap-2 text-[11px] font-mono text-[#5A6660] dark:text-[#9DB5A7]">
+                          <div className="flex items-center gap-2 text-[11px] font-mono text-muted">
                             <span>{locale === 'ru' ? "3 филиала: Ташкент · Самарканд · Бухара" : locale === 'en' ? "3 branches: Tashkent · Samarkand · Bukhara" : "3 filial: Toshkent · Samarqand · Buxoro"}</span>
                           </div>
                         )}
@@ -466,7 +466,7 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                         {item.id === 'release-1-9-0' && (
                           <div className="flex items-center justify-between text-[11px] font-mono">
                             <span>{locale === 'ru' ? "Страховка: 36 машин" : locale === 'en' ? "Insurance: 36 vehicles" : "Sug‘urta: 36 ta mashina"}</span>
-                            <span className="text-[#0E6B43] dark:text-[#C6FF3D]">{locale === 'ru' ? "Действует" : locale === 'en' ? "Valid" : "Amal qiladi"}</span>
+                            <span className="text-accent">{locale === 'ru' ? "Действует" : locale === 'en' ? "Valid" : "Amal qiladi"}</span>
                           </div>
                         )}
 
@@ -479,7 +479,7 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                         {item.id === 'release-1-7-0' && (
                           <div className="flex items-center justify-between text-[11px] font-mono">
                             <span>{locale === 'ru' ? "Внутренние тесты ПДД: Вопросы" : locale === 'en' ? "Internal road rules tests: Questions" : "Ichki YHQ testlari: Savollar"}</span>
-                            <span className="text-[#0E6B43] dark:text-[#C6FF3D]">{locale === 'ru' ? "Результаты в карточке" : locale === 'en' ? "Results in student record" : "Natijalar o‘quvchi kartasida"}</span>
+                            <span className="text-accent">{locale === 'ru' ? "Результаты в карточке" : locale === 'en' ? "Results in student record" : "Natijalar o‘quvchi kartasida"}</span>
                           </div>
                         )}
 
@@ -502,11 +502,11 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                       {/* Features */}
                       {itemFeatures.length > 0 && (
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider font-body text-[#0E6B43] dark:text-[#C6FF3D]">
+                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider font-body text-accent">
                             <span>•</span>
                             <span>{copy.labelFeatures}</span>
                           </div>
-                          <ul className="space-y-1.5 pl-4 text-[15px] text-[#14211A] dark:text-[#F3F6EE] list-disc marker:text-[#0E6B43] dark:marker:text-[#C6FF3D] font-body">
+                          <ul className="space-y-1.5 pl-4 text-[15px] text-ink list-disc marker:text-accent font-body">
                             {itemFeatures.map((feat, i) => (
                               <li key={i} className="leading-relaxed">
                                 {feat}
@@ -519,11 +519,11 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                       {/* Improvements */}
                       {itemImprovements.length > 0 && (
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider font-body text-warn-text">
+                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider font-body text-ink">
                             <span>•</span>
                             <span>{copy.labelImprovements}</span>
                           </div>
-                          <ul className="space-y-1.5 pl-4 text-[15px] text-[#14211A] dark:text-[#F3F6EE] list-disc marker:text-[#E8A317] font-body">
+                          <ul className="space-y-1.5 pl-4 text-[15px] text-ink list-disc marker:text-accent font-body">
                             {itemImprovements.map((imp, i) => (
                               <li key={i} className="leading-relaxed">
                                 {imp}
@@ -536,11 +536,11 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                       {/* Fixes */}
                       {itemFixes.length > 0 && (
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider font-body text-[#36453D] dark:text-[#9DB5A7]">
+                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider font-body text-body-2">
                             <span>•</span>
                             <span>{copy.labelFixes}</span>
                           </div>
-                          <ul className="space-y-1.5 pl-4 text-[15px] text-[#14211A] dark:text-[#F3F6EE] list-disc marker:text-[#36453D] dark:marker:text-[#9DB5A7] font-body">
+                          <ul className="space-y-1.5 pl-4 text-[15px] text-ink list-disc marker:text-body-2 font-body">
                             {itemFixes.map((fix, i) => (
                               <li key={i} className="leading-relaxed">
                                 {fix}
@@ -558,10 +558,10 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
 
           {filteredItems.length === 0 && (
             <GlassPanel className="p-12 text-center space-y-3">
-              <h2 className="text-xl font-bold text-[#0B2B1F] dark:text-white font-display">
+              <h2 className="text-xl font-bold text-ink font-display">
                 {copy.emptyTitle}
               </h2>
-              <p className="text-sm text-[#36453D] dark:text-[#B9C9BF] max-w-md mx-auto font-body">
+              <p className="text-sm text-body-2 max-w-md mx-auto font-body">
                 {copy.emptyBody}
               </p>
             </GlassPanel>
@@ -570,7 +570,7 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
 
         {/* Right Sticky Sidebar: Linear-Grade Table of Contents */}
         <aside className="hidden lg:block w-48 shrink-0 sticky top-28 space-y-2 text-xs">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#36453D] dark:text-[#B9C9BF] pb-1 border-b border-[rgba(0,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] font-body">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-body-2 pb-1 border-b border-[rgba(0,0,0,0.08)] font-body">
             {copy.tableOfContents}
           </div>
           <nav aria-label={copy.tableOfContents} className="space-y-0.5">
@@ -581,14 +581,14 @@ export default function ChangelogView({ locale }: ChangelogViewProps) {
                   key={item.id}
                   href={`#${item.id}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`group flex items-center justify-between px-2.5 py-1.5 rounded-[4px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A317] ${
+                  className={`group flex items-center justify-between px-2.5 py-1.5 rounded-[4px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
-                      ? 'bg-[#E8A317]/15 text-warn-text font-bold border-l-2 border-[#E8A317]'
-                      : 'text-[#36453D] dark:text-[#B9C9BF] hover:text-[#0B2B1F] dark:hover:text-white hover:bg-[rgba(0,0,0,0.03)]'
+                      ? 'bg-accent/10 text-accent font-bold border-l-2 border-accent'
+                      : 'text-body-2 hover:text-ink hover:bg-[rgba(0,0,0,0.03)]'
                   }`}
                 >
                   <span className="font-mono">{item.version}</span>
-                  <span className="text-[10px] font-body text-[#36453D]/70 dark:text-[#B9C9BF]/70 font-normal">
+                  <span className="text-[10px] font-body text-body-2/70 font-normal">
                     {item.releaseDate.slice(5)}
                   </span>
                 </a>

@@ -5,9 +5,11 @@ import { createServer, type Server } from "node:http";
 import path from "node:path";
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
 import { buildLocaleAlternates } from "@/lib/locale-metadata";
-import { contentUz } from "@/content/uz";
+import { contentUz, type LandingContent } from "@/content/uz";
 import { contentRu } from "@/content/ru";
 import { contentEn } from "@/content/en";
+
+const CONTENT: Record<Locale, LandingContent> = { uz: contentUz, ru: contentRu, en: contentEn };
 
 const PORT = 3847;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -304,12 +306,6 @@ const SEO_ROUTES = SEO_ROUTE_GROUPS.flatMap((group) =>
   ),
 );
 
-const HERO_HEADING: Record<Locale, { prefix: string; accent: string }> = {
-  uz: { prefix: "Avtomaktabingiz holati.", accent: "Bir qarashda." },
-  ru: { prefix: "Ваша автошкола.", accent: "Всё перед глазами." },
-  en: { prefix: "Your driving school.", accent: "At a glance." },
-};
-
 const METADATA_LANGUAGE_SIGNAL: Record<
   Locale,
   { title: string; description: string }
@@ -334,18 +330,6 @@ const METADATA_LANGUAGE_SIGNAL: Record<
 // only affects how the value is serialized into HTML, so we normalize both
 // sides before comparing.
 const normalizeUrl = (u: string) => u.replace(/\/$/, "");
-
-const CAPABILITIES_TITLE: Record<Locale, string> = {
-  uz: "Har bir o‘quvchining holati ko‘z oldingizda.",
-  ru: "Следите за обучением каждого курсанта.",
-  en: "Follow every student’s progress.",
-};
-
-const FAQ_TITLE: Record<Locale, string> = {
-  uz: "Ko‘p beriladigan savollar.",
-  ru: "Частые вопросы.",
-  en: "Common questions.",
-};
 
 const FAQ_ITEM_COUNT = 8;
 
@@ -387,9 +371,9 @@ describe.each(LOCALE_ROUTES)(
       expect(html).toContain('property="og:image"');
       expect(html).toContain('name="twitter:image"');
       expect(html).toContain('rel="icon" href="/icon.svg?');
-      const heading = HERO_HEADING[locale];
-      expect(html).toContain(heading.prefix);
-      expect(html).toContain(heading.accent);
+      const { hero } = CONTENT[locale];
+      const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "");
+      expect(heading).toBe(`${hero.titleStart} ${hero.titleMuted} ${hero.titleEnd}`);
 
       // Derived from buildLocaleAlternates rather than hardcoded, so the
       // test tracks the actual metadata contract instead of a copy of it.
@@ -412,18 +396,15 @@ describe.each(LOCALE_ROUTES)(
     it(`serves ${locale} product proof, CTA, and localized supporting content`, async () => {
       const res = await fetch(`${BASE_URL}${route}`);
       const html = await res.text();
-      const content = { uz: contentUz, ru: contentRu, en: contentEn }[locale];
-      expect(html).toContain(CAPABILITIES_TITLE[locale]);
-      expect(html).toContain(FAQ_TITLE[locale]);
+      const content = CONTENT[locale];
       const imageSources = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((match) => decodeURIComponent(match[1]));
       expect(imageSources.some((src) => /\/images\/(?:demo|product)\//.test(src))).toBe(false);
-      expect(html).toContain(content.scenes.sampleLabel);
-      expect(html).toContain(content.proof.caption);
-      expect(html).toContain(content.scenes.director.revenue);
-      expect(html).toContain(content.scenes.director.debt);
-      expect(html).toContain(content.scenes.accountant.expenses);
-      expect(html).toContain(content.hero.lane1.button);
-      expect(html).toContain(content.hero.lane2.button);
+      expect(html).toContain(content.questions.title);
+      expect(html).toContain(content.questions.fuel.answer);
+      expect(html).toContain(content.stage.views[0].rest);
+      expect(html).toContain(content.pricing.title);
+      expect(html).toContain(content.faq.title);
+      expect(html).toContain(content.pricing.form.submit);
       expect(html).toContain("https://app.automaktab.uz/login?demo=1");
       expect(html).not.toContain("AutoDrive");
     });

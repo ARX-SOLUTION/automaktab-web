@@ -35,7 +35,7 @@ describe("llms-full.txt", () => {
         for (const section of page.sections) expect(text).toContain(wording(section.body));
       }
     }
-    for (const item of contentUz.faq.items) expect(text).toContain(item.answerLogin.replace(/talaba/g, "o‘quvchi").replace(/Talaba/g, "O‘quvchi"));
+    for (const item of contentUz.faq.items) expect(text).toContain(item.answer.replace(/talaba/g, "o‘quvchi").replace(/Talaba/g, "O‘quvchi"));
   });
 
   it("uses o‘quvchi rather than talaba in generated Uzbek text", () => {
