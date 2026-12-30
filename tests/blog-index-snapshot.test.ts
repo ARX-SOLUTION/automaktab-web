@@ -1,6 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: vi.fn() }),
+}));
 import BlogIndex, { generateMetadata } from "@/app/[locale]/blog/page";
 import { generateStaticParams, generateMetadata as articleMetadata } from "@/app/[locale]/blog/[slug]/page";
 import sitemap from "@/app/sitemap";

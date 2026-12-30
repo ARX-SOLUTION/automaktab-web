@@ -2,12 +2,13 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import SiteFooter from "@/components/landing/SiteFooter";
-import { getSeoPagePath, SEO_LEGAL_PAGE_IDS, SEO_PAGES, SEO_RELATED_PAGE_IDS } from "@/config/seo-pages";
+import { getSeoPagePath, SEO_DETAIL_PAGE_IDS, SEO_LEGAL_PAGE_IDS, SEO_PAGES, SEO_RELATED_PAGE_IDS } from "@/config/seo-pages";
 
 const { usePathname } = vi.hoisted(() => ({ usePathname: vi.fn<() => string | null>() }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   usePathname,
+  useRouter: () => ({ push: vi.fn() }),
 }));
 
 afterEach(() => usePathname.mockReset());
@@ -15,7 +16,7 @@ afterEach(() => usePathname.mockReset());
 describe("site footer navigation", () => {
   it.each(["uz", "ru", "en"] as const)("server renders all localized SEO links in %s", (locale) => {
     const html = renderToStaticMarkup(createElement(SiteFooter, { locale }));
-    for (const id of [...SEO_RELATED_PAGE_IDS, ...SEO_LEGAL_PAGE_IDS]) {
+    for (const id of [...SEO_RELATED_PAGE_IDS, ...SEO_DETAIL_PAGE_IDS, ...SEO_LEGAL_PAGE_IDS]) {
       expect(html).toContain(`href="${getSeoPagePath(id, locale)}">${SEO_PAGES[id][locale].eyebrow.replaceAll("&", "&amp;")}</a>`);
     }
   });

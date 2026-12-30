@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./src/i18n/config";
 
 function collectorCspOrigin(): string {
   try {
@@ -41,8 +42,16 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  // The other domains on this Vercel project are full copies that Google
+  // ranks instead of automaktab.uz, so each page goes to its original.
   async redirects() {
     return [
+      ...["avtodrive.uz", "automaktabuz.vercel.app"].map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://automaktab.uz/:path*",
+        permanent: true,
+      })),
       {
         source: "/uz",
         destination: "/",
@@ -52,6 +61,18 @@ const nextConfig: NextConfig = {
         source: "/uz/:path*",
         destination: "/:path*",
         permanent: true,
+      },
+    ];
+  },
+  // Unprefixed addresses are Uzbek and are served from the internal /uz tree,
+  // so all three languages share one root layout and switch without a reload.
+  // Next applies the redirects above before these, so /uz -> / cannot loop.
+  async rewrites() {
+    return [
+      { source: "/", destination: `/${DEFAULT_LOCALE}` },
+      {
+        source: `/:path((?!(?:${SUPPORTED_LOCALES.join("|")}|api|_next)(?:/|$)).+)`,
+        destination: `/${DEFAULT_LOCALE}/:path`,
       },
     ];
   },

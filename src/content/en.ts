@@ -354,7 +354,7 @@ export const contentEn: LandingContent = {
       label: "First",
       value: "Demo",
       note: "Works on your phone too. Nothing to download.",
-      login: "Signing in takes a demo email and password.",
+      login: "You need a password to sign in. Leave your number and we’ll tell you.",
     },
     trialStep: {
       label: "Then",
@@ -368,7 +368,7 @@ export const contentEn: LandingContent = {
     ],
     demoCard: {
       label: "Sample school",
-      badgeLogin: "demo email and password required",
+      badgeLogin: "password on request",
       badgeOneClick: "one click",
       price: "0 UZS",
       description: "Explore the owner dashboard, payments and lessons with sample data.",

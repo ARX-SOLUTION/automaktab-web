@@ -58,6 +58,16 @@ for (const { path, content } of HOMES) {
   });
 }
 
+test("a reload in the middle shows only the question that was open", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".qs")).toHaveClass(/held/);
+  await scrollToMark(page, 3 * 110 + 80);
+  await expect.poll(() => seenQuestions(page)).toEqual([contentUz.questions.repair.ask]);
+  await page.reload();
+  await expect.poll(() => seenQuestions(page)).toEqual([contentUz.questions.repair.ask]);
+});
+
 for (const screen of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   test(`scrolling asks, answers and moves on in order at ${screen.width}px`, async ({ page }) => {
     test.setTimeout(60_000);
