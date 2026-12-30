@@ -33,7 +33,7 @@ it("preserves current query and fragment for a locale click", () => {
 });
 
 describe("empty blog index", () => {
-  const published = { ...post, published_at: "2026-10-01T00:00:00Z" } as BlogPost;
+  const published = { ...post, slug: "road-school", published_at: "2026-10-01T00:00:00Z" } as BlogPost;
   function stubBlogApi(items: BlogPost[]) {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => input.includes("/blog-posts?")
       ? Response.json({ success: true, data: { items } })

@@ -93,13 +93,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function validSlug(value: unknown): value is string {
-  if (typeof value !== "string" || !value.trim()) return false;
-  try {
-    encodeURIComponent(value);
-    return true;
-  } catch {
-    return false;
-  }
+  return typeof value === "string" && value.length <= 120 &&
+    value.trim() === value && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }
 
 function readIndexPost(value: unknown, locales: Locale[]): BlogIndexPost | null {

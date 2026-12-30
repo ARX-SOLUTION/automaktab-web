@@ -55,14 +55,27 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("blog index published-list snapshot", () => {
   it.each(["uz", "ru", "en"] as const)("renders %s cards and metadata with only the list request", async (locale) => {
-    const mock = api([summary("road & school", ["uz", "ru", "en"])]);
+    const mock = api([summary("road-school", ["uz", "ru", "en"], { title_uz: "UZ road & school", title_ru: "RU road & school", title_en: "EN road & school" })]);
     const html = await render(locale);
     expect(html).toContain(`${locale.toUpperCase()} road &amp; school`);
-    expect(html).toContain(`href="${locale === "uz" ? "" : "/" + locale}/blog/road%20%26%20school"`);
+    expect(html).toContain(`href="${locale === "uz" ? "" : "/" + locale}/blog/road-school"`);
     expect(mock.paths).toEqual(["/blog-posts"]);
     mock.paths.length = 0;
     expect((await generateMetadata(params(locale))).robots).toBeUndefined();
     expect(mock.paths).toEqual(["/blog-posts"]);
+  });
+
+  it("omits noncanonical slugs without requesting details or advertising routes", async () => {
+    const invalid = [".", "..", "road & school", "road/school", "Road-School", "x".repeat(121),
+      "road--school", "-road", "road-", "road_school", "road%2Fschool", "road\n", "o‘quvchi"];
+    const longValid = "x".repeat(120);
+    const mock = api([...invalid.map(slug => summary(slug, ["uz"])), summary(longValid, ["uz"])]);
+    const html = await render();
+    expect(html.match(/class="blog-index-number"/g)).toHaveLength(1);
+    expect(html).toContain(`href="/blog/${longValid}"`);
+    expect(mock.paths).toEqual(["/blog-posts"]);
+    api(invalid.map(slug => summary(slug, ["uz"])));
+    expect((await generateMetadata(params())).robots).toEqual({ index: false, follow: true });
   });
 
   it("treats valid empty availability as authoritative, without detail fallback", async () => {
