@@ -1,5 +1,5 @@
 import React from "react";
-import FooterLocaleSwitch from "./FooterLocaleSwitch";
+import LocaleLinks from "./LocaleLinks";
 import Link from "next/link";
 import type { LandingContent } from "@/content/uz";
 import { contentUz } from "@/content/uz";
@@ -53,7 +53,9 @@ export default function SiteFooter({
           </nav>
         </div>
 
-        <FooterLocaleSwitch locale={locale} availableLocales={availableLocales} />
+        <div className="footer-languages">
+          <LocaleLinks locale={pageLocale} availableLocales={availableLocales} />
+        </div>
       </div>
 
       {/* Copyright */}

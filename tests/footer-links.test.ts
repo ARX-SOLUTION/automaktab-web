@@ -8,6 +8,7 @@ const { usePathname } = vi.hoisted(() => ({ usePathname: vi.fn<() => string | nu
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   usePathname,
+  useRouter: () => ({ push: vi.fn() }),
 }));
 
 afterEach(() => usePathname.mockReset());

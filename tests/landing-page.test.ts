@@ -16,6 +16,11 @@ import ChangelogPage from "@/app/[locale]/changelog/page";
 import { GET as indexNowKey } from "@/app/indexnow.txt/route";
 import { SEO_DETAIL_PAGE_IDS, SEO_PAGES, SEO_PAGE_IDS, getSeoPagePath } from "@/config/seo-pages";
 
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
 /** Turns React's HTML entities back into the characters the copy uses. */
 function unescape(html: string) {
   return html.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");

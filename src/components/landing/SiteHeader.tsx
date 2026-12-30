@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
-import { switchLocalePath, preserveLocaleSuffix } from "@/lib/locale-metadata";
 import type { LandingContent } from "@/content/uz";
 import { contentUz } from "@/content/uz";
 import { contentRu } from "@/content/ru";
 import { contentEn } from "@/content/en";
 import type { Locale } from "@/i18n/config";
 import DemoLink from "./DemoLink";
+import LocaleLinks from "./LocaleLinks";
 
 const LOGIN_URL = "https://app.automaktab.uz/login";
 
@@ -35,7 +34,6 @@ export default function SiteHeader({
 }: SiteHeaderProps) {
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
-  const pathname = usePathname() || (locale === "uz" ? "/" : `/${locale}`);
   const home = locale === "uz" ? "/" : `/${locale}`;
   const labels = LABELS[locale];
   const navLinks = [
@@ -43,22 +41,7 @@ export default function SiteHeader({
     { href: `${home}#tariflar`, label: content.nav.pricing },
     { href: `${home}#savollar`, label: content.nav.faq },
   ];
-  const languages = [
-    { code: "uz", href: switchLocalePath(pathname, "uz", availableLocales), label: "O‘zbekcha" },
-    { code: "ru", href: switchLocalePath(pathname, "ru", availableLocales), label: "Русский" },
-    { code: "en", href: switchLocalePath(pathname, "en", availableLocales), label: "English" },
-  ].map((language) => (
-    <a
-      key={language.code}
-      href={language.href}
-      onClick={preserveLocaleSuffix}
-      onAuxClick={preserveLocaleSuffix}
-      aria-label={`${language.code.toUpperCase()} (${language.label})`}
-      aria-current={locale === language.code ? "page" : undefined}
-    >
-      {language.code.toUpperCase()}
-    </a>
-  ));
+  const languages = <LocaleLinks locale={locale} availableLocales={availableLocales} />;
 
   useEffect(() => {
     const element = header.current;

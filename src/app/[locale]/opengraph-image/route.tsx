@@ -1,5 +1,9 @@
 import { ImageResponse } from "next/og";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+
+export function generateStaticParams() {
+  return SUPPORTED_LOCALES.map((locale) => ({ locale }));
+}
 
 const size = { width: 1200, height: 630 };
 

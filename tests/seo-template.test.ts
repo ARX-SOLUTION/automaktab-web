@@ -1,7 +1,12 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import SeoPage from "@/app/[locale]/[...seoPath]/page";
 import { SEO_PAGES, type SeoPageCopy } from "@/config/seo-pages";
+
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 const original = SEO_PAGES.payments.uz;
 const originalRu = SEO_PAGES.payments.ru;

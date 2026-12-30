@@ -25,7 +25,8 @@ Product examples are authored HTML and SVG with invented data; the site renders 
 ## Localization
 
 - Locales are `uz`, `ru`, and `en`; Uzbek is unprefixed, while Russian and English use URL prefixes.
-- The URL determines the locale. Unprefixed non-root paths are always Uzbek; at `/` only, a valid `NEXT_LOCALE=ru|en` cookie redirects to that locale's prefixed root.
+- The URL determines the locale; the `NEXT_LOCALE` cookie only records it. Unprefixed paths, `/` included, are always Uzbek: `next.config.ts` serves them from the internal `/uz` tree and redirects a public `/uz` back.
+- `src/app/[locale]/layout.tsx` is the only root layout. A second one makes the browser reload the page when the language changes.
 - Every page emits all locale alternates, `x-default`, and a self-referencing canonical.
 - `src/i18n/config.ts` is the locale source of truth. Keep derived locale lists in metadata, sitemap, and navigation aligned with it.
 - Next.js 16 locale routing lives in `proxy.ts`, not `middleware.ts`.
