@@ -93,7 +93,7 @@ export default async function Home({ params }: PageProps) {
         mainEntity: content.faq.items.map((item) => ({
           "@type": "Question",
           name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answerLogin },
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
         })),
       },
     ],

@@ -182,7 +182,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "To‘lovlar hisobini demoda ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -253,7 +253,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите учёт оплат в демо.",
         body: "Демо использует вымышленные данные. Данные реальных клиентов не используются.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -324,7 +324,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See payment records in the demo.",
         body: "The demo uses sample data, not real customer records.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -397,7 +397,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Dars jadvalini demoda ko‘ring.",
         body: "Namuna maktabning haftalik jadvali, guruhlari va darslarini tekshiring.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -468,7 +468,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите расписание в демо.",
         body: "Проверьте недельное расписание, группы и занятия на примере автошколы.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -539,7 +539,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See the schedule in the demo.",
         body: "Explore the weekly schedule, groups and lessons in a sample school.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -617,7 +617,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Davomatni demoda belgilab ko‘ring.",
         body: "Namuna ma’lumotlari bilan davomat belgilashni sinang.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -693,7 +693,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Попробуйте отметить посещаемость в демо.",
         body: "Попробуйте журнал посещаемости на вымышленных данных.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -769,7 +769,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Try taking attendance in the demo.",
         body: "Try the attendance register with sample data.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -842,7 +842,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Filiallar natijasini demoda ko‘ring.",
         body: "Rahbar panelini namuna ma’lumotlari bilan tekshiring.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -913,7 +913,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Сравните филиалы в демо.",
         body: "Проверьте панель руководителя на вымышленных данных.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -984,7 +984,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Compare branches in the demo.",
         body: "Explore the owner dashboard with sample data.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -1023,7 +1023,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Avval demoni ko‘ring, keyin sinov so‘rang.",
         body: "Namuna ma’lumotlari bilan tanishing. Keyin maktabingiz uchun sinov shartlarini kelishamiz.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-01",
     },
@@ -1060,7 +1060,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите демо перед пробным периодом.",
         body: "Познакомьтесь с системой на вымышленных данных. Затем согласуем пробный период для вашей школы.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-01",
     },
@@ -1097,7 +1097,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Explore the demo before the trial.",
         body: "Get to know the system with sample data. Then we’ll agree on a trial for your school.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-01",
     },
@@ -1174,7 +1174,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Qabul jarayonini demoda ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -1245,7 +1245,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите процесс приёма в демо.",
         body: "Демо использует вымышленные данные. Данные реальных клиентов не используются.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -1316,7 +1316,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See enrollment in the demo.",
         body: "The demo uses sample data, not real customer records.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -1358,7 +1358,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Demoda namuna ma’lumotlari ishlatiladi.",
         body: "Savollar bo‘yicha saytdagi so‘rov formasi yoki shartnomadagi aloqa orqali bog‘laning. Demo haqiqiy mijoz ma’lumotlarini ishlatmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-09-24",
     },
@@ -1402,7 +1402,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "В демо используются вымышленные данные.",
         body: "По вопросам свяжитесь через форму на сайте или контакты из договора. Демо не использует данные реальных клиентов.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-09-24",
     },
@@ -1442,7 +1442,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "The demo uses sample data.",
         body: "For questions, use the site’s request form or your contract contact. The demo does not use real customer data.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-09-24",
     },
@@ -1467,7 +1467,7 @@ export const SEO_PAGES: Record<
         {
           title: "Demo va sinov",
           body:
-            "“Demoni ochish” namuna ma’lumotlari bilan ishlaydigan demoni ochadi. Haqiqiy mijoz ma’lumotlari talab qilinmaydi. Demo va maktabingiz ma’lumotlari bilan sinov alohida. 14 kunlik sinov muddati, narxi va cheklovlari boshlashdan oldin yozma kelishiladi.",
+            "“Demoni ko‘rish” namuna ma’lumotlari bilan ishlaydigan demoni ochadi. Haqiqiy mijoz ma’lumotlari talab qilinmaydi. Demo va maktabingiz ma’lumotlari bilan sinov alohida. 14 kunlik sinov muddati, narxi va cheklovlari boshlashdan oldin yozma kelishiladi.",
         },
         {
           title: "Maktabning majburiyatlari",
@@ -1484,7 +1484,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Avval mahsulotni ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Tijorat shartlari alohida kelishiladi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-01",
     },
@@ -1507,7 +1507,7 @@ export const SEO_PAGES: Record<
         {
           title: "Демо и пробный период",
           body:
-            "Кнопка «Открыть демо» открывает систему с вымышленными данными и не требует данных реальных клиентов. Демо и пробный период с данными вашей школы различаются. Срок 14-дневного пробного периода, стоимость и ограничения согласуются письменно до начала.",
+            "Кнопка «Посмотреть демо» открывает систему с вымышленными данными и не требует данных реальных клиентов. Демо и пробный период с данными вашей школы различаются. Срок 14-дневного пробного периода, стоимость и ограничения согласуются письменно до начала.",
         },
         {
           title: "Обязанности школы",
@@ -1524,7 +1524,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Сначала посмотрите продукт.",
         body: "Демо открывается на вымышленных данных. Коммерческие условия согласуются отдельно.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-01",
     },
@@ -1547,7 +1547,7 @@ export const SEO_PAGES: Record<
         {
           title: "Demo and trial",
           body:
-            "“Open demo” starts a session with sample data and does not require real customer data. The sample demo and a trial with your school’s data are separate. Agree on the 14-day trial duration, pricing and limits in writing before starting.",
+            "“See the demo” starts a session with sample data and does not require real customer data. The sample demo and a trial with your school’s data are separate. Agree on the 14-day trial duration, pricing and limits in writing before starting.",
         },
         {
           title: "School responsibilities",
@@ -1564,7 +1564,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See the product first.",
         body: "The demo opens with sample data. Commercial terms are agreed separately.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-01",
     },
@@ -1627,7 +1627,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Haydash hisobini demoda ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -1688,7 +1688,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите учёт вождения в демо.",
         body: "Демо использует вымышленные данные. Данные реальных клиентов не используются.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -1749,7 +1749,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See driving lesson tracking in the demo.",
         body: "The demo uses sample data, not real customer records.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -1822,7 +1822,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Telegram hisobotini demoda ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -1893,7 +1893,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите отчёт в Telegram в демо.",
         body: "Демо использует вымышленные данные. Данные реальных клиентов не используются.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -1964,7 +1964,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See the Telegram report in the demo.",
         body: "The demo uses sample data, not real customer records.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -2032,7 +2032,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Avtoparkni demoda ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -2098,7 +2098,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите автопарк в демо.",
         body: "Демо использует вымышленные данные. Данные реальных клиентов не используются.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -2164,7 +2164,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See the fleet in the demo.",
         body: "The demo uses sample data, not real customer records.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },
@@ -2237,7 +2237,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Xarajatlar hisobini demoda ko‘ring.",
         body: "Demo namuna ma’lumotlari bilan ishlaydi. Haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
-        label: "Demoni ochish",
+        label: "Demoni ko‘rish",
       },
       updatedAt: "2026-10-16",
     },
@@ -2308,7 +2308,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "Посмотрите учёт расходов в демо.",
         body: "Демо использует вымышленные данные. Данные реальных клиентов не используются.",
-        label: "Открыть демо",
+        label: "Посмотреть демо",
       },
       updatedAt: "2026-10-16",
     },
@@ -2379,7 +2379,7 @@ export const SEO_PAGES: Record<
       cta: {
         title: "See expense tracking in the demo.",
         body: "The demo uses sample data, not real customer records.",
-        label: "Open demo",
+        label: "See the demo",
       },
       updatedAt: "2026-10-16",
     },

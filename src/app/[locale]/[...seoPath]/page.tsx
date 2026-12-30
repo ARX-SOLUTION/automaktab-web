@@ -4,7 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DemoLink from "@/components/landing/DemoLink";
-import { SiteFooter, SiteHeader } from "@/components/landing/LandingPage";
+import SiteFooter from "@/components/landing/SiteFooter";
+import SiteHeader from "@/components/landing/SiteHeader";
 import SeoVisual from "@/components/seo/SeoVisual";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import {

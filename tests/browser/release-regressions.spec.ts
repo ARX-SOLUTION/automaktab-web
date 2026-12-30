@@ -65,8 +65,8 @@ test.describe("supporting pages keep their component styles", () => {
 
     const cta = main.locator(".article-cta");
     await expect(cta).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(cta.locator("h2")).toHaveCSS("font-weight", "800");
-    expect(await cta.locator("h2").evaluate((node) => getComputedStyle(node).fontFamily)).toMatch(/Nunito/);
+    await expect(cta.locator("h2")).toHaveCSS("font-weight", "600");
+    expect(await cta.locator("h2").evaluate((node) => getComputedStyle(node).fontFamily)).toMatch(/Manrope/);
 
     const button = cta.locator("a.button-primary");
     // A grid item is blockified, so .button computes to flex here.
@@ -121,6 +121,22 @@ async function textContrasts(page: Page, selector = "main h1, main h2, main p, m
     return { text, ratio: Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100 };
   });
 }
+
+test("the blog list fits a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/blog");
+  await expect(page.locator(".blog-index-list li").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("a blog article shows its picture and marks its lists", async ({ page }) => {
+  await page.goto("/blog");
+  await page.locator(".blog-index-list h2 a").first().click();
+  const picture = page.locator(".article-evidence img");
+  await expect(picture).toBeVisible();
+  expect((await picture.boundingBox())!.height).toBeGreaterThan(150);
+  await expect(page.locator(".article-prose ul:not(.article-tags)").first()).toHaveCSS("list-style-type", "disc");
+});
 
 test.describe("changelog stays readable", () => {
   for (const path of CHANGELOG_PAGES) {
@@ -207,17 +223,23 @@ test.describe("mobile details", () => {
   test("payment amounts never break between digit groups", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    const broken = await page.locator("main span.font-mono.text-right").evaluateAll((cells) =>
+    const amounts = page.locator("main :is(.answer, .num, .was, .frag-big, .branch-top span, .flow-rows b, .flow-rows s, .kv dd)");
+    expect(await amounts.count()).toBeGreaterThan(20);
+    const broken = await amounts.evaluateAll((cells) =>
       cells.flatMap((cell) => {
-        const text = cell.firstChild;
-        if (!(text instanceof Text) || cell.getBoundingClientRect().width === 0) return [];
-        return Array.from(text.data.matchAll(/\d{1,3}(?:\s\d{3})+/g)).flatMap((match) => {
-          const range = document.createRange();
-          range.setStart(text, match.index);
-          range.setEnd(text, match.index + match[0].length);
-          const lines = new Set(Array.from(range.getClientRects()).map((rect) => Math.round(rect.top)));
-          return lines.size > 1 ? [match[0]] : [];
-        });
+        if (cell.getBoundingClientRect().width === 0) return [];
+        const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        const split: string[] = [];
+        for (let text = walker.nextNode() as Text | null; text; text = walker.nextNode() as Text | null) {
+          for (const match of text.data.matchAll(/\d{1,3}(?:\s\d{3})+/g)) {
+            const range = document.createRange();
+            range.setStart(text, match.index);
+            range.setEnd(text, match.index + match[0].length);
+            const lines = new Set(Array.from(range.getClientRects()).map((rect) => Math.round(rect.top)));
+            if (lines.size > 1) split.push(match[0]);
+          }
+        }
+        return split;
       }),
     );
     expect(broken).toEqual([]);

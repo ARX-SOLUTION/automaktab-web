@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Mezon QA on #37: the compact header must keep the demo CTA on screen below 1280px,
-// the mobile menu must offer demo and login, login and language stay visible, and Shift+Tab reaches them.
+// Mezon QA on #37: the header keeps the demo CTA on screen at every width, the mobile menu offers demo, login and
+// languages, and Shift+Tab reaches whatever is visible. From 768px login and languages stay in the header itself;
+// on phones they live in the menu, so the logo, the demo and the menu fit one row.
 
 async function scrollPastHero(page: Page) {
   await page.mouse.wheel(0, 3000);
@@ -23,7 +24,7 @@ async function isOnTop(page: Page, selector: string) {
   });
 }
 
-for (const width of [320, 390, 768, 1024]) {
+for (const width of [320, 390, 768, 1024, 1440]) {
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
     test(`demo CTA stays visible in the compact header at ${width}px (${reducedMotion})`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
@@ -34,12 +35,12 @@ for (const width of [320, 390, 768, 1024]) {
       expect(cta).toMatchObject({ inViewport: true, hit: true, opacity: "1" });
       expect(cta.width).toBeGreaterThanOrEqual(44);
       expect(cta.height).toBeGreaterThanOrEqual(44);
-      const menu = await isOnTop(page, ".site-header-menu summary");
-      expect(menu).toMatchObject({ inViewport: true, hit: true });
-      expect(Math.min(menu.width, menu.height)).toBeGreaterThanOrEqual(44);
       await expect(page.locator(".site-header-demo")).toHaveAccessibleName(/demo/i);
-      // Login and the language switcher stay on screen without opening the menu.
-      for (const selector of [".site-header-login", '.site-header-controls a[aria-current="page"]', '.site-header-controls a[aria-label="EN (English)"]']) {
+      const visible = [
+        ...(width < 1024 ? [".site-header-menu summary"] : [".site-header-nav a >> nth=0", ".site-header-nav a >> nth=2"]),
+        ...(width < 768 ? [] : [".site-header-login", ".site-header-languages a >> nth=0", ".site-header-languages a >> nth=2"]),
+      ];
+      for (const selector of visible) {
         const control = await isOnTop(page, selector);
         expect(control).toMatchObject({ inViewport: true, hit: true, opacity: "1" });
         expect(Math.min(control.width, control.height)).toBeGreaterThanOrEqual(44);
@@ -48,6 +49,19 @@ for (const width of [320, 390, 768, 1024]) {
     });
   }
 }
+
+test("mobile menu keeps the page behind it out of reach and closes on a section link", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.locator(".site-header-menu");
+  await menu.locator("summary").click();
+  await expect(page.locator("#main-content")).toHaveJSProperty("inert", true);
+  await menu.locator('a[href="/#savollar"]').click();
+  await expect(menu).not.toHaveAttribute("open");
+  await expect(page.locator("#main-content")).toHaveJSProperty("inert", false);
+  await expect(page.locator("#faq-heading")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 
 test("mobile menu offers demo, login and languages", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -59,7 +73,7 @@ test("mobile menu offers demo, login and languages", async ({ page }) => {
   const demo = menu.locator('a[href*="demo=1"]');
   const login = menu.locator('a[href="https://app.automaktab.uz/login"]');
   await expect(demo).toBeVisible();
-  await expect(demo).toHaveText("Открыть демо");
+  await expect(demo).toHaveText("Посмотреть демо");
   await expect(login).toBeVisible();
   await expect(login).toHaveText("Войти");
   await expect(menu.locator('[aria-current="page"]')).toHaveText("RU");
@@ -73,7 +87,7 @@ test("mobile menu offers demo, login and languages", async ({ page }) => {
 });
 
 for (const width of [390, 1024]) {
-  test(`Shift+Tab from the page reaches the demo CTA and language switcher at ${width}px`, async ({ page }) => {
+  test(`Shift+Tab from the page walks the visible header controls in order at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.addInitScript(() => {
       (window as unknown as { shift: number }).shift = 0;
@@ -91,8 +105,7 @@ for (const width of [390, 1024]) {
       document.querySelector<HTMLElement>("#main-content :is(a[href], button, summary, input)")!.focus({ preventScroll: true });
     });
     await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
-    // Only count shifts caused by keyboard navigation. (The journey story re-lays itself out when it first
-    // initialises at >=1024x800; that pre-existing shift is tracked separately and is not part of this header.)
+    // Only count shifts caused by keyboard navigation.
     await page.waitForTimeout(600);
     await page.evaluate(() => { (window as unknown as { shift: number }).shift = 0; });
     const reached: string[] = [];
@@ -115,7 +128,9 @@ for (const width of [390, 1024]) {
       })).toBe(1);
       if (step.includes("bosh sahifa")) break;
     }
-    expect(reached).toEqual(["Menyu", "Demoni ochish", "EN (English)", "RU (Русский)", "UZ (O‘zbekcha)", "Kirish", "automaktab.uz bosh sahifa"]);
+    expect(reached).toEqual(width < 768
+      ? ["MenyuYopish", "Demoni ko‘rish", "automaktab.uz bosh sahifa"]
+      : ["Demoni ko‘rish", "Kirish", "EN (English)", "RU (Русский)", "UZ (O‘zbekcha)", "Savollar", "Sinab ko‘rish", "Imkoniyatlar", "automaktab.uz bosh sahifa"]);
     expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBe(0);
   });
 }

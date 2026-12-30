@@ -23,7 +23,7 @@ export default function GlobalNotFound() {
               Bosh sahifaga qaytish
             </Link>
             <a href={DEMO_URL} className="button button-secondary">
-              Demoni ochish
+              Demoni ko‘rish
             </a>
           </div>
         </main>
