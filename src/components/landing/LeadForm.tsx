@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import type { LandingContent } from "@/content/uz";
 import { track, buildDemoUrl } from "@/lib/analytics";
+import { isLeadValidationRejected } from "@/lib/lead-receipt";
 
 interface LeadFormProps {
   content: LandingContent["pricing"]["form"];
@@ -136,6 +137,10 @@ export default function LeadForm({ content }: LeadFormProps) {
       });
 
       const receipt = await res.json();
+      if (isLeadValidationRejected(res.status, receipt)) {
+        setNetworkError(content.validationRejected);
+        return;
+      }
       if (!res.ok || receipt.ok !== true) {
         throw new Error("Submission failed");
       }

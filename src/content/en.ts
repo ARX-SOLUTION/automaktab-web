@@ -439,6 +439,7 @@ export const contentEn: LandingContent = {
         demoCta: "Open demo",
         resetButton: "Send another request",
       },
+      validationRejected: "Your details did not pass validation. Correct them and send again.",
       networkError: "We could not confirm receipt. Your details remain in the form. Sending again may create a duplicate request.",
       disclaimer: "Your number is used only to contact you about the trial.",
     },

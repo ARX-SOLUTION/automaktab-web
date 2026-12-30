@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { POST } from "./route";
 import { normalizePhone } from "@/lib/utils";
+import { isLeadValidationRejected } from "@/lib/lead-receipt";
 import { NextRequest } from "next/server";
 
 describe("POST /api/lead", () => {
@@ -44,7 +45,10 @@ describe("POST /api/lead", () => {
     expect(normalizePhone("998901234567")).toBe("+998901234567");
   });
 
-  it("fails when required fields are missing", async () => {
+  it("fails validation before attempting delivery when required fields are missing", async () => {
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "synthetic-token"); vi.stubEnv("TELEGRAM_CHAT_ID", "synthetic-chat");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
     const req = new NextRequest("http://localhost:3000/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -59,6 +63,8 @@ describe("POST /api/lead", () => {
     const res = await POST(req);
     expect(res.status).toBe(400);
     const data = await res.json();
+    expect(isLeadValidationRejected(res.status, data)).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(data.errors).toBeDefined();
     expect(data.errors.name).toBe("Ismingizni yozing.");
     expect(data.errors.phone).toBe("Telefon raqamini to‘liq kiriting, masalan +998 90 123 45 67.");
