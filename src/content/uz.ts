@@ -254,6 +254,7 @@ export interface LandingContent {
         demoCta: string;
         resetButton: string;
       };
+      validationRejected: string;
       networkError: string;
       disclaimer: string;
     };
@@ -719,6 +720,7 @@ export const contentUz: LandingContent = {
         demoCta: "Demoni ochish",
         resetButton: "Yana so‘rov yuborish",
       },
+      validationRejected: "Ma’lumotlar tekshiruvdan o‘tmadi. Ularni to‘g‘rilab, qayta yuboring.",
       networkError: "So‘rov qabul qilinganini tasdiqlay olmadik. Ma’lumotlaringiz shu yerda qoladi. Qayta yuborsangiz, takroriy so‘rov kelishi mumkin.",
       disclaimer: "Raqamingiz faqat sinov bo‘yicha bog‘lanish uchun ishlatiladi.",
     },
