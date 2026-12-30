@@ -373,7 +373,7 @@ export const contentRu: LandingContent = {
       label: "Сначала",
       value: "Демо",
       note: "Открывается и на телефоне. Скачивать ничего не нужно.",
-      login: "При входе нужны демо email и пароль.",
+      login: "Для входа нужен пароль. Оставьте номер, и мы его сообщим.",
     },
     trialStep: {
       label: "Потом",
@@ -387,7 +387,7 @@ export const contentRu: LandingContent = {
     ],
     demoCard: {
       label: "Пример автошколы",
-      badgeLogin: "демо-email и пароль",
+      badgeLogin: "пароль по заявке",
       badgeOneClick: "в один клик",
       price: "0 сум",
       description: "Проверьте панель руководителя, оплаты и занятия на вымышленных данных.",

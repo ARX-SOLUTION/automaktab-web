@@ -616,7 +616,7 @@ export const contentUz: LandingContent = {
       label: "Avval",
       value: "Demo",
       note: "Telefonda ham ochiladi. Hech narsa yuklamaysiz.",
-      login: "Kirishda demo email va parol so‘raladi.",
+      login: "Kirish uchun parol kerak. Raqamingizni qoldiring, aytamiz.",
     },
     trialStep: {
       label: "Keyin",
@@ -630,7 +630,7 @@ export const contentUz: LandingContent = {
     ],
     demoCard: {
       label: "Namuna maktab",
-      badgeLogin: "demo email va parol bilan",
+      badgeLogin: "parolini ariza orqali olasiz",
       badgeOneClick: "bir bosishda",
       price: "0 so‘m",
       description: "Rahbar paneli, to‘lovlar va darslarni namuna ma’lumotlarda tekshiring.",
