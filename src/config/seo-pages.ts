@@ -1344,6 +1344,16 @@ export const SEO_PAGES: Record<
             "CRM maktabning kundalik ishi uchun kerakli ma’lumotlarni saqlaydi: o‘quvchilar, guruhlar, to‘lov va qarzdorlik yozuvlari, dars jadvali, davomat va xodim akkauntlari. Saytdagi so‘rov formasidan yuborilgan ism, telefon va maktab haqidagi qisqa ma’lumot faqat bog‘lanish uchun ishlatiladi. Demoda haqiqiy mijoz ma’lumotlari ishlatilmaydi.",
         },
         {
+          title: "Google yoki Telegram orqali kirish",
+          body:
+            "O‘quvchi kabinetiga (student.automaktab.uz, test.automaktab.uz va Telegram ichidagi ilova) Google yoki Telegram orqali kirsangiz, ulardan ismingiz va hisobingizni tanib olish uchun kerakli raqamni olib saqlaymiz. Parolingiz bizga berilmaydi. Pochta manzilingiz, suratingiz, kontaktlaringiz va yozishmalaringizni saqlamaymiz. Bu ma’lumotlar faqat sizni hisobingizga kiritish uchun ishlatiladi, sotilmaydi va reklama uchun berilmaydi.",
+        },
+        {
+          title: "O‘quvchi kabinetida nima saqlanadi",
+          body:
+            "Hisobingizda test javoblari va natijalari, saqlangan savollar, mashq kunlari, bildirishnomalar va sozlamalar saqlanadi. Hisobingiz avtomaktabga ulangan bo‘lsa, maktab o‘zi bergan topshiriqlar natijasini ko‘radi. Qurilmangizda kirish belgisi (7 kungacha) hamda kabinet tez ochilishi uchun ma’lumotlar nusxasi saqlanadi. Hisobni o‘chirishni so‘rash uchun bizga saytdagi so‘rov formasi orqali yozing.",
+        },
+        {
           title: "Saqlash, kirish va huquqlar",
           body:
             "Ma’lumotlar xizmatni ko‘rsatish, xavfsizlik va qo‘llab-quvvatlash uchun ishlatiladi. Maktab jamoasi rolga mos kirish orqali o‘z ma’lumotlarini boshqaradi. So‘rov, tuzatish yoki o‘chirish bo‘yicha murojaatni mahsulot kanallari orqali yuboring — saytdagi so‘rov formasi yoki shartnomada ko‘rsatilgan aloqa.",
@@ -1360,7 +1370,7 @@ export const SEO_PAGES: Record<
         body: "Savollar bo‘yicha saytdagi so‘rov formasi yoki shartnomadagi aloqa orqali bog‘laning. Demo haqiqiy mijoz ma’lumotlarini ishlatmaydi.",
         label: "Demoni ko‘rish",
       },
-      updatedAt: "2026-09-24",
+      updatedAt: "2026-12-30",
     },
     ru: {
       segments: ["privacy"],
@@ -1388,6 +1398,16 @@ export const SEO_PAGES: Record<
             "CRM хранит данные для повседневной работы школы: курсанты, группы, оплаты и задолженность, расписание, посещаемость и учётные записи сотрудников. Данные из формы заявки на сайте (имя, телефон, краткие сведения о школе) используются для связи. В демо используются вымышленные данные, а не данные реальных клиентов.",
         },
         {
+          title: "Вход через Google или Telegram",
+          body:
+            "Если вы входите в кабинет курсанта (student.automaktab.uz, test.automaktab.uz и приложение внутри Telegram) через Google или Telegram, мы получаем и храним ваше имя и номер, по которому узнаём ваш аккаунт. Пароль нам не передаётся. Адрес почты, фото, контакты и переписку мы не храним. Эти данные нужны только для входа в ваш аккаунт: мы их не продаём и не передаём для рекламы.",
+        },
+        {
+          title: "Что хранится в кабинете курсанта",
+          body:
+            "В аккаунте хранятся ответы и результаты тестов, сохранённые вопросы, дни занятий, уведомления и настройки. Если аккаунт связан с автошколой, школа видит результаты заданий, которые она выдала. На вашем устройстве хранятся метка входа (до 7 дней) и копия данных, чтобы кабинет открывался быстрее. Чтобы запросить удаление аккаунта, напишите нам через форму заявки на сайте.",
+        },
+        {
           title: "Хранение, доступ и права",
           body:
             "Данные используются для оказания услуги, безопасности и поддержки. Команда школы управляет своими данными через ролевой доступ. Запросы на доступ, исправление или удаление направляйте через продуктовые каналы — форму заявки на сайте или контакт из договора.",
@@ -1404,7 +1424,7 @@ export const SEO_PAGES: Record<
         body: "По вопросам свяжитесь через форму на сайте или контакты из договора. Демо не использует данные реальных клиентов.",
         label: "Посмотреть демо",
       },
-      updatedAt: "2026-09-24",
+      updatedAt: "2026-12-30",
     },
     en: {
       segments: ["privacy"],
@@ -1428,6 +1448,16 @@ export const SEO_PAGES: Record<
             "The CRM stores data needed for day-to-day school operations: students, groups, payments and debt, schedules, attendance and staff accounts. Request-form details on the site (name, phone, brief school information) are used to get in touch. The demo uses sample data, not real customer records.",
         },
         {
+          title: "Signing in with Google or Telegram",
+          body:
+            "When you sign in to the learner cabinet (student.automaktab.uz, test.automaktab.uz and the app inside Telegram) with Google or Telegram, we receive and store your name and the ID that lets us recognise your account. Your password is never shared with us. We do not store your email address, photo, contacts or messages. This data is used only to sign you in: we do not sell it or share it for advertising.",
+        },
+        {
+          title: "What the learner cabinet stores",
+          body:
+            "Your account keeps test answers and results, saved questions, practice days, notifications and settings. If the account is linked to a driving school, the school sees the results of the assignments it gave. Your device keeps a sign-in cookie (up to 7 days) and a copy of your data so the cabinet opens faster. To ask for your account to be deleted, write to us through the request form on the site.",
+        },
+        {
           title: "Storage, access, and requests",
           body:
             "Data is used to provide the service, protect security, and offer support. School teams manage their own data through role-based access. For access, correction, or deletion requests, use product channels — the on-site request form or the contact listed in your agreement.",
@@ -1444,7 +1474,7 @@ export const SEO_PAGES: Record<
         body: "For questions, use the site’s request form or your contract contact. The demo does not use real customer data.",
         label: "See the demo",
       },
-      updatedAt: "2026-09-24",
+      updatedAt: "2026-12-30",
     },
   },
   terms: {
