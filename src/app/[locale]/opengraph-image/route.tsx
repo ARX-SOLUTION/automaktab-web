@@ -40,7 +40,7 @@ export async function GET(
           flexDirection: "column",
           justifyContent: "space-between",
           overflow: "hidden",
-          background: "#0B1720",
+          background: "#092634",
           color: "#FFFFFF",
           padding: "64px 72px",
           fontFamily: "sans-serif",
@@ -53,20 +53,20 @@ export async function GET(
             bottom: "-190px",
             width: "470px",
             height: "470px",
-            border: "72px solid #C6FF3D",
+            border: "72px solid #2563EB",
             borderRadius: "50%",
           }}
         />
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: "34px", fontWeight: 800 }}>
-            automaktab<span style={{ color: "#2F6BFF" }}>.uz</span>
+            automaktab<span style={{ color: "#8DB6FF" }}>.uz</span>
           </div>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              color: "#C6FF3D",
+              color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: 800,
               letterSpacing: "2px",
@@ -78,7 +78,7 @@ export async function GET(
                 width: "14px",
                 height: "14px",
                 borderRadius: "50%",
-                background: "#C6FF3D",
+                background: "#2563EB",
               }}
             />
             {copy.label}

@@ -7,12 +7,8 @@ import { contentEn } from "@/content/en";
 import { formatMoney } from "@/lib/money";
 import { normalizePhone } from "@/lib/utils";
 import LandingPage from "@/components/landing/LandingPage";
-import FinalCTA from "@/components/landing/FinalCTA";
-import ProofFrame from "@/components/landing/ProofFrame";
 import ProductScene from "@/components/landing/ProductScene";
-import RoadStepper from "@/components/landing/RoadStepper";
 import MorningReportWidget from "@/components/landing/MorningReportWidget";
-import ResourceCards from "@/components/landing/ResourceCards";
 import { buildDemoUrl } from "@/lib/analytics";
 import { buildHomeMetadata } from "@/app/home-metadata";
 import { generateMetadata as seoMetadata } from "@/app/[locale]/[...seoPath]/page";
@@ -20,16 +16,34 @@ import ChangelogPage from "@/app/[locale]/changelog/page";
 import { GET as indexNowKey } from "@/app/indexnow.txt/route";
 import { SEO_DETAIL_PAGE_IDS, SEO_PAGES, SEO_PAGE_IDS, getSeoPagePath } from "@/config/seo-pages";
 
+/** Turns React's HTML entities back into the characters the copy uses. */
+function unescape(html: string) {
+  return html.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+}
+
 describe("automaktab.uz marketing page verification", () => {
-  it.each([contentUz, contentRu, contentEn])("makes every student chapter available before JavaScript runs", (content) => {
-    const html = renderToStaticMarkup(createElement(RoadStepper, { content: content.journey, scenes: content.scenes }));
-    expect(html.match(/data-journey-chapter=/g)).toHaveLength(5);
-    expect(html.match(/<details\b/g)).toHaveLength(5);
-    for (const stop of content.journey.stops) {
-      expect(html).toContain(stop.title.replaceAll('&', '&amp;'));
-      for (const point of stop.points) expect(html).toContain(point.replaceAll('&', '&amp;'));
+  it.each([
+    ["uz", contentUz],
+    ["ru", contentRu],
+    ["en", contentEn],
+  ] as const)("answers every %s question in the HTML before JavaScript runs", (locale, content) => {
+    const html = renderToStaticMarkup(createElement(LandingPage, { locale }));
+    const { debt, car, fuel, repair, driving, ads, audit } = content.questions;
+    const questions = [debt, car, fuel, repair, driving, ads, audit];
+    const asked = [...html.matchAll(/<h3 class="ask">(.*?)<\/h3>/g)].map((match) => unescape(match[1]));
+
+    expect(asked).toEqual(questions.map((question) => question.ask));
+    for (const question of questions) {
+      expect(unescape(html)).toContain(question.reply);
+      expect(unescape(html)).toContain(question.note);
     }
-    expect(html).toContain(content.journey.previews.exam.question);
+    for (const question of [car, fuel, repair, driving, ads, audit]) expect(unescape(html)).toContain(question.answer);
+    for (const [label, , after] of content.stage.records[0].rows) {
+      expect(unescape(html)).toContain(label);
+      expect(unescape(html)).toContain(after);
+    }
+    expect(html).not.toMatch(/visibility:\s*hidden|opacity:\s*0/);
+    expect(html).not.toMatch(/(?:\/images\/demo\/|%2Fimages%2Fdemo%2F)/i);
   });
   it.each([contentUz, contentRu, contentEn])("shows exactly three illustrative branches and their computed report total", (content) => {
     const html = renderToStaticMarkup(createElement(MorningReportWidget, { content: content.morningReport }));
@@ -50,19 +64,6 @@ describe("automaktab.uz marketing page verification", () => {
     const html = renderToStaticMarkup(createElement(MorningReportWidget, { content: content.morningReport }));
     expect(html).toContain(`<td>${expected}<small>`);
     expect(html).not.toMatch(/[\u00a0\u202f]/);
-  });
-  it.each([contentUz, contentRu, contentEn])("makes leads, fleet and education workflows explicit in static module proofs", (content) => {
-    const html = renderToStaticMarkup(createElement(ResourceCards, { content: content.resources, scenes: content.scenes }));
-    expect(html.match(/data-module-proof=/g)).toHaveLength(3);
-    for (const feature of content.resources.modules) {
-      expect(html).toContain(feature.title);
-      expect(html).toContain(`data-product-scene="${feature.kind}"`);
-      for (const point of feature.points) expect(html).toContain(point);
-    }
-    expect(html).toContain(content.scenes.leads.followupLabel);
-    expect(html).toContain(content.scenes.fleet.maintenanceLabel);
-    expect(html).toContain(content.scenes.education.internalNote);
-    expect(html).toContain(content.resources.roadmapCard.notice);
   });
   it.each(["uz", "ru", "en"] as const)("links every public SEO page and separates demo from trial in %s", (locale) => {
     const html = renderToStaticMarkup(createElement(LandingPage, { locale }));
@@ -93,33 +94,6 @@ describe("automaktab.uz marketing page verification", () => {
     expect(schema.releaseNotes.every((note: unknown) => typeof note === "string")).toBe(true);
     expect(schema.releaseNotes.join(" ")).not.toContain("v3.0.0");
   });
-  it.each([
-    ["uz", contentUz],
-    ["ru", contentRu],
-    ["en", contentEn],
-  ] as const)("keeps the %s sample workflow visible without JavaScript and renders no CRM screenshots", (locale, content) => {
-    const html = renderToStaticMarkup(createElement(LandingPage, { locale }));
-    const hero = html.match(/<section[^>]*data-screen-label="01 Hero"[\s\S]*?<\/section>/)?.[0];
-    const platforms = html.match(/<div[^>]*data-flow-platform[^>]*>[\s\S]*?<\/div>/g) ?? [];
-
-    expect(hero).toContain('id="finance-preview"');
-    expect(hero).toContain('data-finance-total="revenue" data-value="18400000"');
-    expect(hero).toContain('data-finance-total="debt" data-value="6200000"');
-    expect(html).toContain('id="platform-flow"');
-    for (const source of content.problem.sources) expect(html).toContain(source.title);
-    expect(platforms).toHaveLength(1);
-    expect(platforms[0]?.match(/data-flow-output/g)).toHaveLength(3);
-    for (const outcome of content.problem.outcomes) {
-      expect(platforms[0]).toContain(outcome.title.replaceAll('&', '&amp;'));
-      expect(platforms[0]).toContain(outcome.detail);
-    }
-    expect(hero).not.toContain('flow-controls');
-    expect(hero).not.toContain('flow-caption');
-    expect(/(?:\/images\/demo\/|%2Fimages%2Fdemo%2F)/i.test(html)).toBe(false);
-    expect(html).toContain(content.scenes.sampleLabel);
-    expect(html).toContain(content.proof.caption);
-  });
-
   it.each([contentUz, contentRu, contentEn])("renders every role example as labelled static content", (content) => {
     for (const kind of ["director", "registrar", "teacher", "accountant"] as const) {
       const html = renderToStaticMarkup(createElement(ProductScene, { kind, content: content.scenes }));
@@ -131,35 +105,12 @@ describe("automaktab.uz marketing page verification", () => {
     }
   });
 
-  it.each([contentUz, contentRu, contentEn])("sends the final demo action to the tracked CRM login", (content) => {
-    const html = renderToStaticMarkup(createElement(FinalCTA, { content: content.finalCta }));
-
-    expect(html).toContain(`href="${buildDemoUrl("footer").replaceAll("&", "&amp;")}"`);
-    expect(html).not.toContain("https://demo.automaktab.uz");
-    expect(html).toContain(content.finalCta.demoButton);
-  });
-
-  it.each([
-    ["uz", contentUz],
-    ["ru", contentRu],
-    ["en", contentEn],
-  ] as const)("explains the %s director sample with visible outcomes", (_locale, content) => {
-    const html = renderToStaticMarkup(createElement(ProofFrame, { content: content.proof, scenes: content.scenes }));
-
-    for (const callout of content.proof.callouts) {
-      expect(html).toContain(callout.title);
-      expect(html).toContain(callout.description);
+  it.each(["uz", "ru", "en"] as const)("sends every %s demo action to the tracked CRM login", (locale) => {
+    const html = renderToStaticMarkup(createElement(LandingPage, { locale }));
+    for (const place of ["header", "header_menu", "hero_lane", "questions", "offer"]) {
+      expect(html).toContain(`href="${buildDemoUrl(place).replaceAll("&", "&amp;")}"`);
     }
-  });
-
-  it("includes every landing section", () => {
-    expect(contentUz.hero).toBeDefined();
-    expect(contentUz.proof).toBeDefined();
-    expect(contentUz.problem).toBeDefined();
-    expect(contentUz.journey.stops).toHaveLength(5);
-    expect(contentUz.resources.roadmapCard.items).toHaveLength(2);
-    expect(contentUz.faq.items).toHaveLength(8);
-    expect(contentUz.finalCta).toBeDefined();
+    expect(html).not.toContain("https://demo.automaktab.uz");
   });
 
   it("strictly enforces Uzbek curly apostrophe ‘ (U+2018) and ’ (U+2019) over straight quotes", () => {
@@ -172,6 +123,7 @@ describe("automaktab.uz marketing page verification", () => {
     expect(json).not.toMatch(/to'lov/i);
     expect(json).not.toMatch(/ko'r/i);
     expect(json).not.toMatch(/yo'l/i);
+    expect(json).not.toContain("'");
 
     // Verify correct characters are present
     expect(json).toMatch(/o‘q/i);
@@ -192,26 +144,19 @@ describe("automaktab.uz marketing page verification", () => {
     expect(normalizePhone("+998 (90) 123-45-67")).toBe("+998901234567");
   });
 
-  it("contains valid FAQs with demoAccess variants", () => {
-    const faq2 = contentUz.faq.items[1];
-    expect(faq2.question).toBe("Demoga qanday kiraman?");
-    expect(faq2.answerLogin).toContain("Demo email va parol bilan kirasiz.");
-    expect(faq2.answerOneClick).toContain("bir bosishda, parolsiz ochadi");
+  it("tells the visitor how the demo opens, without promising a passwordless one", () => {
+    const html = renderToStaticMarkup(createElement(LandingPage, { locale: "uz" }));
+    expect(unescape(html)).toContain(contentUz.pricing.demoStep.login);
+    expect(html).not.toMatch(/parolsiz/i);
   });
 
   it("verifies full Uzbek (uz), Russian (ru), and English (en) localization completeness and antislop rules", () => {
     for (const content of [contentUz, contentRu, contentEn]) {
-      expect(content.hero).toBeDefined();
-      expect(content.proof).toBeDefined();
       expect(content.morningReport.bullets).toHaveLength(3);
-      expect(content.problem).toBeDefined();
-      expect(content.journey.stops).toHaveLength(5);
-      expect(content.resources.roadmapCard.items).toHaveLength(2);
-      expect(content.resources.teamCard.stats).toHaveLength(2);
-      expect(content.pricing.form.fields.city.options).toHaveLength(14);
-      expect(content.pricing.form.disclaimer).toBeTruthy();
+      expect(content.stage.records).toHaveLength(4);
+      for (const record of content.stage.records) expect(record.rows).toHaveLength(4);
+      expect(content.pricing.vows).toHaveLength(3);
       expect(content.faq.items).toHaveLength(8);
-      expect(content.finalCta).toBeDefined();
 
       // Antislop rule R-02: Zero em dashes in newly authored content across all languages
       const json = JSON.stringify(content);
@@ -228,16 +173,23 @@ describe("automaktab.uz marketing page verification", () => {
     ];
 
     for (const { content, banned } of locales) {
-      expect(words(`${content.hero.title} ${content.hero.titleAccent}`)).toBeLessThanOrEqual(10);
+      expect(words(`${content.hero.titleStart} ${content.hero.titleMuted} ${content.hero.titleEnd}`)).toBeLessThanOrEqual(10);
 
-      const descriptions = [
+      const { debt, car, fuel, repair, driving, ads, audit } = content.questions;
+      const lines = [
         content.hero.description,
-        content.pricing.description,
-        content.resources.expenseCard.description,
-        content.resources.teamCard.description,
+        content.pricing.demoStep.note,
+        content.pricing.trialStep.note,
+        ...content.stage.views.map((view) => view.text),
+        ...content.pricing.vows.map((vow) => `${vow.lead} ${vow.text}`),
+        ...content.faq.items.map((item) => item.answer),
       ];
-      for (const description of descriptions) {
-        expect(words(description)).toBeLessThanOrEqual(25);
+      for (const line of lines) expect(words(line)).toBeLessThanOrEqual(35);
+      expect(words(content.hero.description)).toBeLessThanOrEqual(25);
+      for (const question of [debt, car, fuel, repair, driving, ads, audit]) {
+        expect(words(question.ask)).toBeLessThanOrEqual(6);
+        expect(words(question.reply)).toBeLessThanOrEqual(6);
+        expect(words(question.note)).toBeLessThanOrEqual(12);
       }
 
       const json = JSON.stringify(content);
@@ -271,8 +223,6 @@ describe("search engine verification", () => {
 
 describe("driving practice claims", () => {
   it.each([contentUz, contentRu, contentEn])("does not promise per-lesson distance tracking", (content) => {
-    const driving = content.journey.stops.find((stop) => stop.previewType === "drivingCard");
-    expect(driving).toBeTruthy();
-    expect(JSON.stringify(driving)).not.toMatch(/masofa|пробег|odometer|distance/i);
+    expect(JSON.stringify([content.questions.driving, content.scenes.driving])).not.toMatch(/masofa|пробег|odometer|distance/i);
   });
 });

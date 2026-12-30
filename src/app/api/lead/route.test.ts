@@ -89,6 +89,16 @@ describe("POST /api/lead", () => {
     expect(res.status).toBe(400);
   });
 
+  it("accepts exactly what the home page form sends, without city, branches or students", async () => {
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "synthetic-token"); vi.stubEnv("TELEGRAM_CHAT_ID", "synthetic-chat");
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true, result: { message_id: 1 } })));
+    vi.stubGlobal("fetch", fetchMock);
+    const res = await POST(new NextRequest("http://localhost/api/lead", { method: "POST", headers: { "x-forwarded-for": "home-form", "Content-Type": "application/json" }, body: JSON.stringify({ name: "Demo Director", phone: "+998 90 000 00 00", school: "Sample Driving School", consent: true, company_website: "", page_url: "https://automaktab.uz/", submitted_at: "2026-12-30T00:00:00.000Z" }) }));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).text).toContain("Sample Driving School");
+  });
+
   it("succeeds with valid payload", async () => {
     vi.stubEnv("TELEGRAM_BOT_TOKEN", "synthetic-token"); vi.stubEnv("TELEGRAM_CHAT_ID", "synthetic-chat");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true, result: { message_id: 1 } }), { status: 200 })));

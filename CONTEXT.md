@@ -16,13 +16,11 @@ The landing is the single conversion path. Pricing, feature, FAQ, and similar pa
 
 ## Design tokens
 
-The current user-directed public system is recorded in `DESIGN.md`: Duolingo-inspired rounded Nunito display, Manrope body, Paper/White surfaces, Ink text, Signal Lime actions and restrained System Blue relationships. It replaces the earlier road-signal and liquid-glass visual directions. ADR 0005 still supplies the copy budget; the current visual source is `src/app/globals.css` and `src/app/LocaleDocument.tsx`.
+The public system is recorded in `DESIGN.md` and [ADR 0006](docs/adr/0006-questions-and-answers-landing.md): white pages, ink Manrope type, one blue accent. Tokens for every page are in `src/app/globals.css`; the home page adds its own in `src/components/landing/home/home.css`, scoped to `.home`. Fonts are self-hosted (`src/app/fonts.css`, `public/fonts`).
 
-Public product examples are authored HTML/SVG GSAP scenes with localized synthetic labels. The landing renders no CRM screenshots. Finite scene timelines pause offscreen or when the document is hidden, respect live reduced-motion changes, and clean up on unmount or role changes. Student and role chapters advance their GSAP preview during natural scrolling on tall desktop screens. Phones, short screens, reduced motion and no JavaScript retain complete native sequential examples. Sticky enhancement activates only after its scoped controller is ready; focused optional controls keep their selection.
+The home page is `src/components/landing/home/`: `Hero`, `Questions` (motion in `questions-motion.ts`), `MoneyStage` (`flow.ts` for the saved record, `grains.ts` and `shaders.ts` for the particles), `Offer` with `LeadForm`, `Faq`. Its figures come from `src/content/home-records.ts`, its words from `src/content/{uz,ru,en}.ts`. Interactive parts change local component state only and send the existing privacy-safe `preview_interact` event, never names or amounts.
 
-The landing opens with an owner-focused finance preview (`FinancePreview.tsx`). Its typed locale copy lives in `src/content/finance-preview.ts`; its immutable sample ledger lives in `finance-preview-model.ts`. Filters and sample payments affect local component state only. Keep the demo and school trial CTAs before the preview on narrow screens and in the DOM. The existing consolidation scene sits in the following workflow section; owner shortcuts scroll to the requested student-journey chapter. The pricing navigation label describes price and trial without promising a free trial or inventing a fixed price. Preview analytics records the existing privacy-safe event envelope, never sample names or amounts.
-
-Design primitives are owned locally in `src/app/tokens.css`; local public tokens and `next/font` variables implement this approved visual direction. This Tailwind v4 site uses its existing `@theme` configuration in `src/app/globals.css`.
+Product examples are authored HTML and SVG with invented data; the site renders no CRM screenshots. Everything is complete in the server HTML. Pinned scenes start only when they fit the screen and motion is allowed, and they undo themselves when either changes.
 
 ## Localization
 

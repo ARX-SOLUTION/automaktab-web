@@ -1,5 +1,7 @@
 # Use the road-signal system as the public visual system
 
+> Superseded by [ADR 0006](./0006-questions-and-answers-landing.md). The visual system below no longer applies.
+
 The marketing site’s visual baseline is the road-signal system: a driving-school road with stops, traffic lights, and signs. It supersedes the visual part of [ADR 0004](./0004-liquid-glass-public-visual-system.md). [ADR 0001](./0001-public-brand-and-control-center-direction.md) still governs the public name `automaktab.uz`, the story from operational disorder to a control center, real synthetic-demo proof, the immediate demo as the primary action, and the ban on unsupported claims.
 
 The page alternates two grounds. Forest `#0B2B1F` carries the hero, the proof frame, and the final call to action, with white reading text. Sand `#F4EFE4` carries the working sections, with ink `#14211A` reading text and `#5A6660` muted text. Amber `#E8A317` is the only action and signal accent, with forest text on the amber fill. Sign green `#0E6B43` is reserved for the hero direction sign. These tokens live in `src/app/globals.css`; components use them instead of inventing new hues.

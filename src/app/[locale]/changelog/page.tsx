@@ -1,7 +1,8 @@
 import { buildHomeMetadata } from "../../home-metadata";
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { SiteFooter, SiteHeader } from '@/components/landing/LandingPage';
+import SiteFooter from '@/components/landing/SiteFooter';
+import SiteHeader from '@/components/landing/SiteHeader';
 import { isLocale, type Locale } from '@/i18n/config';
 import { buildLocaleAlternates } from '@/lib/locale-metadata';
 import { CHANGELOG_COPY, CHANGELOG_ITEMS } from '@/config/changelog';

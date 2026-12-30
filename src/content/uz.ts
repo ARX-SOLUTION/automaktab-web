@@ -1,3 +1,31 @@
+/** One question of the owner: who answers it today, how, and what the program's window is called. */
+export interface QuestionCopy {
+  topic: string;
+  ask: string;
+  who: string;
+  reply: string;
+  window: string;
+  note: string;
+}
+
+export interface StageView {
+  muted: string;
+  rest: string;
+  text: string;
+  /** Said to screen readers instead of the drawing. */
+  spoken?: string;
+}
+
+/** A record the visitor saves, and the four places it lands: [label, before, after]. */
+export interface FlowRecord {
+  tab: string;
+  kind: string;
+  name: string;
+  what: string;
+  action: string;
+  rows: Array<[string, string, string]>;
+}
+
 export interface LandingContent {
   meta: {
     title: string;
@@ -17,28 +45,74 @@ export interface LandingContent {
     demoShort: string;
   };
   hero: {
-    eyebrow: string;
-    title: string;
-    titleAccent: string;
+    /** The headline is read as one sentence; the middle part is set in grey. */
+    titleStart: string;
+    titleMuted: string;
+    titleEnd: string;
+    /** Starts with the brand name, which the page sets in bold. */
     description: string;
-    lane1: {
-      button: string;
-      helperLogin: string;
-      helperOneClick: string;
-    };
-    lane2: {
-      button: string;
-      helper: string;
-    };
+    tiles: { payment: string; joined: string; category: string; million: string };
+    report: { sender: string; day: string; title: string; revenue: string; joined: string };
   };
-  proof: {
+  /** Numbers, branches and names the home page scenes share. */
+  records: {
+    currency: string;
+    decimal: "," | ".";
+    branches: [string, string, string];
+    /** Spelling of a person's name where it differs from the Uzbek Latin one. */
+    names: Record<string, string>;
+  };
+  questions: {
     title: string;
-    caption: string;
-    callouts: Array<{
-      number: number;
-      title: string;
-      description: string;
-    }>;
+    railLabel: string;
+    asking: string;
+    seeing: string;
+    debt: QuestionCopy & {
+      /** Word for "people" by plural form, for the headline that counts down. */
+      people: { one: string; few: string; many: string };
+      allPaid: string;
+      paidButton: string;
+      debtors: Array<{ name: string; branch: 0 | 1 | 2; amount: number }>;
+    };
+    car: QuestionCopy & {
+      answer: string;
+      car: string;
+      from: { name: string; action: string };
+      to: { name: string; action: string };
+      rows: Array<[string, string]>;
+    };
+    fuel: QuestionCopy & { answer: string; period: string; receipts: Array<{ car: string; detail: string; amount: number }> };
+    repair: QuestionCopy & { answer: string; car: string; rows: Array<[string, string]> };
+    driving: QuestionCopy & {
+      answer: string;
+      student: string;
+      category: string;
+      hours: string;
+      quota: string;
+      caption: string;
+      sessions: Array<{ time: string; detail: string; state: string }>;
+    };
+    ads: QuestionCopy & {
+      answer: string;
+      source: string;
+      period: string;
+      stages: Array<{ name: string; count: number }>;
+      call: { name: string; late: string; button: string; done: string };
+    };
+    audit: QuestionCopy & {
+      answer: string;
+      period: string;
+      changes: Array<{ time: string; what: string; who: string; before?: string; after: string }>;
+    };
+    end: { title: string; accent: string; more: string };
+  };
+  stage: {
+    label: string;
+    views: [StageView, StageView, StageView];
+    summary: { title: string; branches: string; payments: string };
+    received: { million: string; rest: string };
+    tabsLabel: string;
+    records: FlowRecord[];
   };
   scenes: {
     sampleLabel: string;
@@ -102,6 +176,16 @@ export interface LandingContent {
       paid: string;
       remaining: string;
     };
+    driving: {
+      title: string;
+      quota: string;
+      completed: string;
+      remaining: string;
+      sessions: string[];
+      instructorNote: string;
+      confirmed: string;
+      pending: string;
+    };
   };
   morningReport: {
     eyebrow: string;
@@ -125,102 +209,12 @@ export interface LandingContent {
     ctaButton: string;
     trialNote: string;
   };
-  problem: {
-    title: string;
-    sourceLabel: string;
-    resultLabel: string;
-    platformLabel: string;
-    sources: Array<{ title: string; detail: string }>;
-    outcomes: Array<{ title: string; detail: string }>;
-  };
-  journey: {
-    eyebrow: string;
-    title: string;
-    navPrevLabel: string;
-    navNextLabel: string;
-    trackAriaLabel: string;
-    previews: {
-      student: {
-        title: string;
-        category: string;
-        group: string;
-        certificate: string;
-        tabs: string[];
-        sourceLabel: string;
-        sourceValue: string;
-        debtLabel: string;
-      };
-      payments: {
-        title: string;
-        period: string;
-        branches: string;
-        debtors: string;
-        columns: string[];
-        paidInFull: string;
-      };
-      driving: {
-        title: string;
-        quota: string;
-        completed: string;
-        remaining: string;
-        sessions: string[];
-        instructorNote: string;
-        confirmed: string;
-        pending: string;
-      };
-      exam: {
-        title: string;
-        topic: string;
-        remaining: string;
-        threshold: string;
-        question: string;
-        correctAnswer: string;
-        correctLabel: string;
-        alternativeAnswer: string;
-        topicCount: string;
-        topicLabel: string;
-        languageCount: string;
-        resultLabel: string;
-      };
-    };
-    stops: Array<{
-      number: number;
-      name: string;
-      sub: string;
-      title: string;
-      points: string[];
-      previewType: "studentCard" | "paymentsTable" | "attendanceScreenshot" | "drivingCard" | "examScreenshot";
-    }>;
-  };
-  resources: {
-    title: string;
-    modules: Array<{ kind: "leads" | "fleet" | "education"; title: string; description: string; points: string[] }>;
-    expenseCard: {
-      badge: string;
-      title: string;
-      description: string;
-    };
-    teamCard: {
-      badge: string;
-      title: string;
-      description: string;
-      stats: Array<{ count: string; label: string }>;
-      sampleNote: string;
-    };
-    roadmapCard: {
-      title: string;
-      notice: string;
-      items: Array<{
-        title: string;
-        badge: string;
-        description: string;
-      }>;
-    };
-  };
   pricing: {
-    eyebrow: string;
+    titleMuted: string;
     title: string;
-    description: string;
+    demoStep: { label: string; value: string; note: string; login: string };
+    trialStep: { label: string; value: string; note: string };
+    vows: Array<{ lead: string; text: string }>;
     demoCard: {
       label: string;
       badgeLogin: string;
@@ -234,16 +228,10 @@ export interface LandingContent {
       description: string;
     };
     form: {
-      title: string;
-      requiredNote: string;
       fields: {
-        name: { label: string; placeholder: string; error: string };
+        name: { label: string; error: string };
         phone: { label: string; placeholder: string; error: string };
-        school: { label: string; placeholder: string; error: string };
-        city: { label: string; placeholder: string; options: string[] };
-        branches: { label: string; options: string[] };
-        students: { label: string; options: string[] };
-        flows: { label: string; options: string[] };
+        school: { label: string; error: string };
         consent: { label: string; error: string };
       };
       submit: string;
@@ -256,22 +244,15 @@ export interface LandingContent {
       };
       validationRejected: string;
       networkError: string;
-      disclaimer: string;
     };
   };
   faq: {
-    eyebrow: string;
+    titleMuted: string;
     title: string;
     items: Array<{
       question: string;
-      answerLogin: string;
-      answerOneClick?: string;
+      answer: string;
     }>;
-  };
-  finalCta: {
-    title: string;
-    demoButton: string;
-    trialButton: string;
   };
   footer: {
     tagline: string;
@@ -292,47 +273,229 @@ export const contentUz: LandingContent = {
     logoDomain: ".uz",
     nav: {
       capabilities: "Imkoniyatlar",
-      pricing: "Narx va sinov",
+      pricing: "Sinab ko‘rish",
       faq: "Savollar",
     },
     login: "Kirish",
-    demo: "Demoni ochish",
+    demo: "Demoni ko‘rish",
     demoShort: "Demo",
   },
   hero: {
-    eyebrow: "Avtomaktab rahbarlari uchun",
-    title: "Avtomaktabingiz holati. ",
-    titleAccent: "Bir qarashda.",
+    titleStart: "Butun",
+    titleMuted: "avtomaktab",
+    titleEnd: "kaftingizda",
     description:
-      "Tushum, qarzdorlik va filiallar bir joyda.",
-    lane1: {
-      button: "Demoni ochish",
-      helperLogin: "Demo: namuna maktab.",
-      helperOneClick: "Demo: namuna maktab, parolsiz.",
+      "automaktab.uz avtomaktab egasi uchun dastur. Kim to‘lamagani, mashina kimdaligi va reklamadan kim kelgani telefoningizda ko‘rinib turadi.",
+    tiles: { payment: "To‘lov", joined: "Yangi", category: "B toifa", million: "mln" },
+    report: { sender: "bot", day: "Bugun", title: "Kechagi hisobot", revenue: "Tushum", joined: "Yangi o‘quvchilar" },
+  },
+  records: {
+    currency: "so‘m",
+    decimal: ",",
+    branches: ["Chilonzor", "Yunusobod", "Sergeli"],
+    names: {},
+  },
+  questions: {
+    title: "Egasi so‘raydigan savollar va ularning javobi",
+    railLabel: "Savollar",
+    asking: "Hozir so‘raysiz",
+    seeing: "automaktab.uz’da ko‘rasiz",
+    debt: {
+      topic: "To‘lov",
+      ask: "Kim hali to‘lamagan?",
+      who: "Operator Aziza, 2 soatdan keyin",
+      reply: "Daftar ofisda qolibdi.",
+      window: "To‘lov",
+      note: "To‘lovni yozsangiz, qarz o‘zi kamayadi.",
+      people: { one: "kishi", few: "kishi", many: "kishi" },
+      allPaid: "Hamma to‘lagan.",
+      paidButton: "To‘ladi",
+      debtors: [
+        { name: "Otabek Nazarov", branch: 1, amount: 1300000 },
+        { name: "Sardor Aliyev", branch: 0, amount: 1150000 },
+        { name: "Davron Yusupov", branch: 2, amount: 1050000 },
+        { name: "Nilufar Qosimova", branch: 0, amount: 1000000 },
+        { name: "Zarina Abdullayeva", branch: 2, amount: 900000 },
+      ],
     },
-    lane2: {
-      button: "Sinov so‘rash",
-      helper: "Sinov: 14 kun.",
+    car: {
+      topic: "Mashina",
+      ask: "Sergelidagi Cobalt kimda?",
+      who: "Menejer Nodira, 40 daqiqadan keyin",
+      reply: "Kecha Anvarda edi.",
+      window: "Mashinalar",
+      answer: "Boburda. 08:40 dan beri.",
+      note: "Kim topshirdi, kim oldi, vaqti bilan yozilgan.",
+      car: "Cobalt, 01 A 101 AA",
+      from: { name: "Anvar", action: "topshirdi" },
+      to: { name: "Bobur", action: "bugun 08:40 da oldi" },
+      rows: [
+        ["Yozilgan dars", "10:00, o‘quvchi Jasur"],
+        ["Probegi", "48 210 km"],
+      ],
+    },
+    fuel: {
+      topic: "Yoqilg‘i",
+      ask: "Zapravkaga qancha ketdi?",
+      who: "Instruktor Sherzod, kechqurun",
+      reply: "Chekini topolmayapman.",
+      window: "Yoqilg‘i",
+      answer: "Kecha 835 000 so‘m.",
+      note: "Chekni tasdiqlasangiz, xarajatga o‘zi qo‘shiladi.",
+      period: "Kecha, 4 ta chek",
+      receipts: [
+        { car: "Cobalt", detail: "20 litr benzin, Anvar quydi", amount: 250000 },
+        { car: "Gentra", detail: "22 litr benzin, Bobur quydi", amount: 275000 },
+        { car: "Nexia 3", detail: "24 m³ metan, Sherzod quydi", amount: 110000 },
+        { car: "Lacetti", detail: "16 litr benzin, Anvar quydi", amount: 200000 },
+      ],
+    },
+    repair: {
+      topic: "Ta’mir",
+      ask: "Spark nega turibdi?",
+      who: "Menejer Nodira, tushdan keyin",
+      reply: "Ustaga qo‘ng‘iroq qilib ko‘ray.",
+      window: "Ta’mir",
+      answer: "Ta’mirda. Tormozi almashyapti.",
+      note: "Tuzalmaguncha unga haydash darsi yozilmaydi.",
+      car: "Spark, 01 A 104 AA",
+      rows: [
+        ["Ta’mir boshlangan", "Dushanba, 09:30"],
+        ["Nima qilinyapti", "Tormoz kolodkasi"],
+        ["Ta’mir tugagan", "Hali yo‘q"],
+        ["Haydash darsi", "Yozib bo‘lmaydi"],
+      ],
+    },
+    driving: {
+      topic: "Haydash",
+      ask: "Jasur necha soat haydadi?",
+      who: "Menejer Nodira, 1 soatdan keyin",
+      reply: "Instruktordan so‘rayman.",
+      window: "Haydash",
+      answer: "11,5 soat. Yana 8,5 qoldi.",
+      note: "Instruktor yozadi, menejer tasdiqlaydi.",
+      student: "Jasur Karimov",
+      category: "B toifa",
+      hours: "11,5",
+      quota: "/ 20 soat",
+      caption: "Faqat tasdiqlangan soat hisoblanadi",
+      sessions: [
+        { time: "Bugun, 10:00", detail: "1,5 soat, Bobur yozdi", state: "Tasdiq kutyapti" },
+        { time: "Dushanba, 10:00", detail: "1,5 soat, Bobur yozdi", state: "Tasdiqlandi" },
+      ],
+    },
+    ads: {
+      topic: "Reklama",
+      ask: "Reklamadan necha kishi keldi?",
+      who: "Operator Aziza, ertasiga",
+      reply: "Yozganlar ko‘p edi.",
+      window: "Mijozlar",
+      answer: "23\u00A0kishi. 7\u00A0tasi o‘quvchi bo‘ldi.",
+      note: "Qolgan 16 kishi qaysi bosqichda, ko‘rinib turadi.",
+      source: "Instagram’dan kelganlar",
+      period: "Shu oy",
+      stages: [
+        { name: "Yangi", count: 4 },
+        { name: "Bog‘lanildi", count: 6 },
+        { name: "Sinov darsi", count: 3 },
+        { name: "Shartnoma", count: 3 },
+        { name: "O‘quvchi bo‘ldi", count: 7 },
+      ],
+      call: { name: "Rustam", late: "Qo‘ng‘iroq 1 kun kechikdi", button: "Qo‘ng‘iroq qildim", done: "Qo‘ng‘iroq qilindi" },
+    },
+    audit: {
+      topic: "Nazorat",
+      ask: "To‘lovni kim o‘zgartirdi?",
+      who: "Operator Aziza, 3 soatdan keyin",
+      reply: "Men emas.",
+      window: "O‘zgarishlar",
+      answer: "Nodira. Bugun 10:42 da.",
+      note: "Eski summa ham, yangisi ham saqlanadi.",
+      period: "Bugun",
+      changes: [
+        { time: "10:42", what: "To‘lov, I. Qodirov", who: "Nodira o‘zgartirdi", before: "1 500 000", after: "1 050 000" },
+        { time: "09:48", what: "To‘lov, J. Karimov", who: "Aziza yozdi", after: "1 750 000" },
+        { time: "09:12", what: "Telefon, B. Rahimov", who: "Aziza o‘zgartirdi", before: "…45 67", after: "…45 76" },
+      ],
+    },
+    end: {
+      title: "Hamma javob",
+      accent: "bitta joyda.",
+      more: "Davomat, haftalik jadval, maktab testlari va xarajatlar ham shu yerda.",
     },
   },
-  proof: {
-    title: "Tushum, qarzdorlik va filiallar bir ko‘rinishda.",
-    caption: "Namuna ma’lumotlari. Haqiqiy mijozlarga tegishli emas.",
-    callouts: [
+  stage: {
+    label: "Bitta yozuv",
+    views: [
+      { muted: "Bir marta yozasiz.", rest: "Qolgani o‘zi yangilanadi.", text: "Qarz, tushum va hisobot shu yozuvdan hisoblanadi." },
       {
-        number: 1,
-        title: "O‘quvchilar qarzdorligi",
-        description: "O‘quvchilarning jami qarzini ko‘ring.",
+        muted: "Kecha qancha tushdi?",
+        rest: "",
+        text: "Hisobotni bir marta yoqasiz. Har tong 8 da Telegram’ga keladi.",
+        spoken: "Kechagi tushum: 14 800 000 so‘m, 10 ta to‘lov.",
       },
       {
-        number: 2,
-        title: "Tushum",
-        description: "Tanlangan davr tushumini ko‘ring.",
+        muted: "Qaysi filial oldinda?",
+        rest: "Chilonzor.",
+        text: "Filiallar tushumini yonma-yon ko‘rasiz.",
+        spoken: "Chilonzor 7 200 000 so‘m, Yunusobod 4 600 000 so‘m, Sergeli 3 000 000 so‘m.",
+      },
+    ],
+    summary: { title: "Filiallar, kecha", branches: "3 filial", payments: "ta to‘lov" },
+    received: { million: "mln", rest: "so‘m tushdi" },
+    tabsLabel: "Nima yoziladi",
+    records: [
+      {
+        tab: "To‘lov",
+        kind: "To‘lov, Chilonzor",
+        name: "Dilnoza Ergasheva",
+        what: "750 000 so‘m, naqd",
+        action: "Saqlash",
+        rows: [
+          ["Dilnozaning qarzi", "750 000", "0"],
+          ["Chilonzor tushumi", "6 450 000", "7 200 000"],
+          ["Tonggi hisobot", "14 050 000", "14 800 000"],
+          ["Kim yozdi", "", "Aziza, 17:30"],
+        ],
       },
       {
-        number: 3,
-        title: "Filiallar natijasi",
-        description: "Filiallar natijasini bir joyda solishtiring.",
+        tab: "O‘quvchi",
+        kind: "Yangi o‘quvchi, Sergeli",
+        name: "Kamola Rasulova",
+        what: "B toifa, 3 500 000 so‘m",
+        action: "Saqlash",
+        rows: [
+          ["S-09 guruhi", "15 kishi", "16 kishi"],
+          ["Sergeli o‘quvchilari", "41 kishi", "42 kishi"],
+          ["Tonggi hisobot", "7 ta yangi", "8 ta yangi"],
+          ["Kim yozdi", "", "Nodira, 11:20"],
+        ],
+      },
+      {
+        tab: "Yoqilg‘i",
+        kind: "Yoqilg‘i cheki, Sergeli",
+        name: "Cobalt, 01 A 101 AA",
+        what: "20 litr, 250 000 so‘m",
+        action: "Tasdiqlash",
+        rows: [
+          ["Cobaltga shu oy quyildi", "3 marta", "4 marta"],
+          ["Xarajatlar", "32 250 000", "32 500 000"],
+          ["Zapravkaga qarz", "1 800 000", "2 050 000"],
+          ["Kim yozdi", "", "Anvar, 12:10"],
+        ],
+      },
+      {
+        tab: "Haydash",
+        kind: "Haydash darsi, Sergeli",
+        name: "Jasur, ertaga 10:00",
+        what: "Bobur bilan, Cobaltda",
+        action: "Saqlash",
+        rows: [
+          ["Jasur, ertaga", "Darsi yo‘q", "10:00 da dars"],
+          ["Cobalt, ertaga 10:00", "Bo‘sh", "Band"],
+          ["Bobur, ertaga 10:00", "Bo‘sh", "Band"],
+          ["Kim yozdi", "", "Nodira, 14:05"],
+        ],
       },
     ],
   },
@@ -409,6 +572,16 @@ export const contentUz: LandingContent = {
       paid: "To‘langan",
       remaining: "To‘lanmagan",
     },
+    driving: {
+      title: "Haydash mashg‘ulotlari · Saidova F.",
+      quota: "/ 1200 daqiqa",
+      completed: "O‘tilgan: 600 daq",
+      remaining: "Qolgan: 600 daq",
+      sessions: ["Mashg‘ulot · 90 daq", "Mashg‘ulot · 60 daq"],
+      instructorNote: "Instruktor qaydi",
+      confirmed: "Tasdiqlandi",
+      pending: "Tasdiq kutilmoqda",
+    },
   },
   morningReport: {
     eyebrow: "Telegram’da kunlik hisobot",
@@ -436,207 +609,25 @@ export const contentUz: LandingContent = {
     ctaButton: "Sinov so‘rash",
     trialNote: "Telegram’ni ulang va hisobotni yoqing",
   },
-  problem: {
-    title: "Uch joydagi ishlar. Bitta platforma.",
-    sourceLabel: "Alohida yuritiladi",
-    resultLabel: "Bir joyda boshqariladi",
-    platformLabel: "Bitta platforma",
-    sources: [
-      { title: "Telegram guruhlari", detail: "Xabarlardagi vazifalar" },
-      { title: "Excel jadvallari", detail: "Alohida hisob-kitoblar" },
-      { title: "Qog‘oz va daftarlar", detail: "Qo‘lda yuritilgan qaydlar" },
-    ],
-    outcomes: [
-      { title: "To‘lov va qarz", detail: "Kim qancha to‘lagan" },
-      { title: "Davomat", detail: "Kim darsga kelgan" },
-      { title: "Dars jadvali", detail: "Guruh va dars vaqti" },
-    ],
-  },
-  journey: {
-    eyebrow: "Qabuldan ichki testgacha",
-    title: "Har bir o‘quvchining holati ko‘z oldingizda.",
-    navPrevLabel: "Oldingi bosqich",
-    navNextLabel: "Keyingi bosqich",
-    trackAriaLabel: "O‘quvchi bosqichlari. Chap va o‘ng strelka tugmalari bilan tanlang.",
-    previews: {
-      student: {
-        title: "O‘quvchi kartasi",
-        category: "B toifa",
-        group: "T-25 guruhi",
-        certificate: "083 tibbiy ma’lumotnoma: bor",
-        tabs: ["To‘lov", "Imtihon", "Davomat", "Guruh tarixi"],
-        sourceLabel: "Reklama va tavsiyalar",
-        sourceValue: "Instagram · 2 ta tavsiya",
-        debtLabel: "Qolgan to‘lov",
-      },
-      payments: {
-        title: "To‘lovlar ro‘yxati",
-        period: "Bu oy",
-        branches: "Barcha filiallar",
-        debtors: "Qarzdorlar",
-        columns: ["O‘quvchi", "Jami", "Qoldiq"],
-        paidInFull: "To‘langan",
-      },
-      driving: {
-        title: "Haydash mashg‘ulotlari · Saidova F.",
-        quota: "/ 1200 daqiqa",
-        completed: "O‘tilgan: 600 daq",
-        remaining: "Qolgan: 600 daq",
-        sessions: ["Mashg‘ulot · 90 daq", "Mashg‘ulot · 60 daq"],
-        instructorNote: "Instruktor qaydi",
-        confirmed: "Tasdiqlandi",
-        pending: "Tasdiq kutilmoqda",
-      },
-      exam: {
-        title: "Ichki YHQ testi · 11 mavzu",
-        topic: "11-mavzu: Chorrahalar",
-        remaining: "18:40 qoldi",
-        threshold: "O‘tish bali: 90%",
-        question: "Teng ahamiyatli yo‘llar kesishgan chorrahada qaysi haydovchi yo‘l berishi shart?",
-        correctAnswer: "A) O‘ng tomondan kelayotgan transportga",
-        correctLabel: "To‘g‘ri",
-        alternativeAnswer: "B) Chap tomondan kelayotgan mashinaga",
-        topicCount: "11 ta",
-        topicLabel: "Mavzu",
-        languageCount: "3 ta til",
-        resultLabel: "Guruh natijasi",
-      },
-    },
-    stops: [
-      {
-        number: 1,
-        name: "Qabul",
-        sub: "O‘quvchi kartasi",
-        title: "O‘quvchi ma’lumotlari bir kartada.",
-        points: [
-          "Hujjatlar va shartnoma bir kartada",
-          "Qaysi reklamadan kelganini ko‘ring",
-          "To‘lov muddatlarini oldindan belgilang",
-        ],
-        previewType: "studentCard",
-      },
-      {
-        number: 2,
-        name: "To‘lov",
-        sub: "Qarzdorlik",
-        title: "Qarzdorlikni vaqtida ko‘ring.",
-        points: [
-          "Qarzdorlarni filial va guruh bo‘yicha toping",
-          "To‘langan summa va qoldiqni tekshiring",
-          "To‘lov tarixini bir joyda saqlang",
-        ],
-        previewType: "paymentsTable",
-      },
-      {
-        number: 3,
-        name: "Nazariya",
-        sub: "Jadval va davomat",
-        title: "Darsga kim kelmayotganini biling.",
-        points: [
-          "Guruhlar bo‘yicha haftalik jadvalni ko‘ring",
-          "Har bir o‘quvchining davomatini belgilang",
-          "Davomatni guruhlar bo‘yicha kuzating",
-        ],
-        previewType: "attendanceScreenshot",
-      },
-      {
-        number: 4,
-        name: "Haydash",
-        sub: "Haydash daqiqalari",
-        title: "Haydash mashg‘ulotlarini hisobga oling.",
-        points: [
-          "O‘tilgan va qolgan daqiqalarni ko‘ring",
-          "Instruktor tasdig‘ini tekshiring",
-        ],
-        previewType: "drivingCard",
-      },
-      {
-        number: 5,
-        name: "Ichki test",
-        sub: "Savollar va natijalar",
-        title: "Imtihonga tayyorgarlikni tekshiring.",
-        points: [
-          "Mavzular bo‘yicha YHQ savollari",
-          "Vaqt chegaralangan ichki sinov",
-          "Har bir o‘quvchining sinov natijalari",
-        ],
-        previewType: "examScreenshot",
-      },
-    ],
-  },
-  resources: {
-    title: "Qabul, avtopark va ta’lim bir tizimda.",
-    modules: [
-      {
-        kind: "leads",
-        title: "Murojaatlar va qabul",
-        description: "Manba, bosqich, mas’ul va keyingi aloqa.",
-        points: [
-          "Bosqich, manba va mas’ul",
-          "Keyingi aloqa vaqti",
-          "O‘quvchi kartasini yaratish"
-        ]
-      },
-      {
-        kind: "fleet",
-        title: "Avtopark",
-        description: "Mashina, instruktor, texnik xizmat va sug‘urta.",
-        points: [
-          "Mashina holati va instruktori",
-          "Texnik xizmat va sug‘urta",
-          "Yoqilg‘i qaydlari"
-        ]
-      },
-      {
-        kind: "education",
-        title: "Ta’lim",
-        description: "Darslar, davomat va ichki testlar.",
-        points: [
-          "Guruh, dars va o‘qituvchi",
-          "Jadval va davomat",
-          "Ichki testlar va natijalar"
-        ]
-      }
-    ],
-    expenseCard: {
-      badge: "Xarajatlar",
-      title: "Pul nimaga ketayotganini ko‘ring.",
-      description:
-        "Yoqilg‘i, ta’mir va to‘lanmagan xarajatlar.",
-    },
-    teamCard: {
-      badge: "Filiallar va jamoa",
-      title: "Filial ko‘paysa ham nazorat sizda.",
-      description:
-        "Har bir xodimga ishiga mos kirish huquqi.",
-      stats: [
-        { count: "3 ta", label: "filial" },
-        { count: "8 ta", label: "instruktor" },
-      ],
-      sampleNote: "* Namuna maktabdagi filiallar va instruktorlar.",
-    },
-    roadmapCard: {
-      title: "Rejada",
-      notice: "Bu imkoniyatlar rejada. Hozir ishlamaydi:",
-      items: [
-        {
-          title: "YHXX tizimi bilan bog‘lanish",
-          badge: "Rejada",
-          description: "Guruh va imtihon ma’lumotlarini davlat tizimiga yuborish rejalashtirilgan.",
-        },
-        {
-          title: "Bank orqali to‘lov qabul qilish",
-          badge: "Rejada",
-          description: "Bank ilovalaridan to‘lov qabul qilish va to‘lov hisobini avtomatik yangilash rejalashtirilgan.",
-        },
-      ],
-    },
-  },
   pricing: {
-    eyebrow: "Narx va sinov",
-    title: "Qaror qilishdan oldin maktabingizda sinang.",
-    description:
-      "Narx filial va o‘quvchilar soniga qarab hisoblanadi.",
+    titleMuted: "Sotib olishdan oldin",
+    title: "sinab ko‘ring.",
+    demoStep: {
+      label: "Avval",
+      value: "Demo",
+      note: "Telefonda ham ochiladi. Hech narsa yuklamaysiz.",
+      login: "Kirishda demo email va parol so‘raladi.",
+    },
+    trialStep: {
+      label: "Keyin",
+      value: "14 kun",
+      note: "O‘z o‘quvchilaringiz bilan ishlab ko‘rasiz. Shartlarini yozma kelishamiz.",
+    },
+    vows: [
+      { lead: "Ro‘yxatni birga ko‘chiramiz.", text: "Kurs narxi va to‘langan pulni kiritasiz, qarzni dastur hisoblaydi." },
+      { lead: "Ro‘yxatlar o‘zingizda qoladi.", text: "O‘quvchilar va to‘lovlarni Excel’ga yuklab olasiz." },
+      { lead: "Hammasi yozma.", text: "Narx va shartlarni boshlashdan oldin olasiz." },
+    ],
     demoCard: {
       label: "Namuna maktab",
       badgeLogin: "demo email va parol bilan",
@@ -650,139 +641,73 @@ export const contentUz: LandingContent = {
       description: "14 kun, o‘z ma’lumotlaringiz bilan. Shartlar yozma; davom etishni o‘zingiz hal qilasiz.",
     },
     form: {
-      title: "Maktabingiz uchun sinov so‘rash",
-      requiredNote: "Majburiy",
       fields: {
-        name: {
-          label: "Ismingiz",
-          placeholder: "Masalan, Azizbek Karimov",
-          error: "Ismingizni yozing.",
-        },
-        phone: {
-          label: "Telefon raqamingiz",
-          placeholder: "+998 90 123 45 67",
-          error: "Telefon raqamini to‘liq kiriting, masalan +998 90 123 45 67.",
-        },
-        school: {
-          label: "Avtomaktab nomi",
-          placeholder: "Avtomaktab nomi",
-          error: "Maktab nomini yozing.",
-        },
-        city: {
-          label: "Shahar / viloyat",
-          placeholder: "Tanlang",
-          options: [
-            "Toshkent shahri",
-            "Toshkent viloyati",
-            "Andijon",
-            "Buxoro",
-            "Farg‘ona",
-            "Jizzax",
-            "Xorazm",
-            "Namangan",
-            "Navoiy",
-            "Qashqadaryo",
-            "Qoraqalpog‘iston",
-            "Samarqand",
-            "Sirdaryo",
-            "Surxondaryo",
-          ],
-        },
-        branches: {
-          label: "Filiallar soni",
-          options: ["1", "2–3", "4+"],
-        },
-        students: {
-          label: "O‘quvchilar soni",
-          options: ["100 gacha", "100–500", "500–1500", "1500+"],
-        },
-        flows: {
-          label: "Qaysi ishlarni yaxshilamoqchisiz?",
-          options: [
-            "O‘quvchilar",
-            "To‘lov va qarz",
-            "Jadval va davomat",
-            "Amaliy haydash",
-            "Xarajat va avtopark",
-            "Filiallar",
-          ],
-        },
+        name: { label: "Ismingiz", error: "Ismingizni yozing." },
+        phone: { label: "Telefoningiz", placeholder: "+998 90 123 45 67", error: "Telefon raqamini to‘liq yozing: +998 90 123 45 67." },
+        school: { label: "Avtomaktab nomi", error: "Avtomaktab nomini yozing." },
         consent: {
-          label: "Bog‘lanish va ma’lumotlarni qayta ishlashga roziman.",
-          error: "Bog‘lanish uchun roziligingiz kerak.",
+          label: "Ma’lumotlarimni saqlab, menga qo‘ng‘iroq qilishingizga roziman.",
+          error: "Qo‘ng‘iroq qilishimiz uchun rozilik bering.",
         },
       },
-      submit: "Sinov so‘rash",
+      submit: "Menga qo‘ng‘iroq qiling",
       submitting: "Yuborilmoqda…",
       success: {
-        title: "So‘rovingiz qabul qilindi.",
-        message: "Sinov shartlarini kelishish uchun siz bilan bog‘lanamiz.",
-        demoCta: "Demoni ochish",
+        title: "Raqamingizni oldik.",
+        message: "O‘zimiz qo‘ng‘iroq qilamiz.",
+        demoCta: "Demoni ko‘rish",
         resetButton: "Yana so‘rov yuborish",
       },
       validationRejected: "Ma’lumotlar tekshiruvdan o‘tmadi. Ularni to‘g‘rilab, qayta yuboring.",
       networkError: "So‘rov qabul qilinganini tasdiqlay olmadik. Ma’lumotlaringiz shu yerda qoladi. Qayta yuborsangiz, takroriy so‘rov kelishi mumkin.",
-      disclaimer: "Raqamingiz faqat sinov bo‘yicha bog‘lanish uchun ishlatiladi.",
     },
   },
   faq: {
-    eyebrow: "Savollar",
-    title: "Ko‘p beriladigan savollar.",
+    titleMuted: "Ko‘p beriladigan",
+    title: "savollar",
     items: [
       {
-        question: "Rahbar sifatida nimalarni ko‘ra olaman?",
-        answerLogin:
-          "Tushum, xarajat, qarzdorlik va davomatni bir joyda ko‘rasiz. Filiallarni solishtirib, qaysi to‘lov yoki darsga e’tibor kerakligini bilasiz.",
+        question: "Narxi qancha?",
+        answer: "Filiallar va o‘quvchilar soniga bog‘liq. Boshlashdan oldin yozma beramiz.",
       },
       {
-        question: "Demoga qanday kiraman?",
-        answerLogin:
-          "“Demoni ochish” kirish sahifasiga olib boradi. Demo email va parol bilan kirasiz.",
-        answerOneClick:
-          "“Demoni ochish” namuna maktabni bir bosishda, parolsiz ochadi. Demo vaqtinchalik ishlash uchun.",
+        question: "Xodimlarim eplay oladimi?",
+        answer: "Har kim faqat o‘z ishini ko‘radi. O‘qituvchi davomatni belgilaydi, operator to‘lovni yozadi.",
       },
       {
-        question: "Demo bilan sinovning farqi nima?",
-        answerLogin:
-          "Demo namuna ma’lumotlari bilan tanishish uchun. Sinovda maktabingiz ma’lumotlari bilan 14 kun ishlaysiz. Narx va cheklovlarni oldindan yozma kelishamiz.",
+        question: "Excel yetmaydimi?",
+        answer:
+          "Bitta guruh bo‘lsa, yetadi. Filial, instruktor va mashina ko‘paysa, har kimda alohida fayl paydo bo‘ladi.",
       },
       {
-        question: "Nechta filial bilan ishlash mumkin?",
-        answerLogin:
-          "Demo bir necha filialni ko‘rsatadi. Maktabingizdagi filiallar sonini yozma taklifda kelishamiz.",
+        question: "Xodim yozishni unutsa-chi?",
+        answer:
+          "Yozilmagan to‘lovning qarzi ochiq turadi. Davomati belgilanmagan dars va qo‘ng‘irog‘i kechikkan mijoz ham alohida ko‘rinadi.",
       },
       {
-        question: "Mashinalarni GPS orqali kuzatish mumkinmi?",
-        answerLogin:
-          "Hozir demo xaritasiga GPS qurilmalari ulanmagan. Ulash imkoniyati va shartlarini jamoamiz bilan kelishish kerak.",
+        question: "Daftar va Excel’dan qanday o‘tamiz?",
+        answer:
+          "Ism, telefon va kurs turini fayldan birga ko‘chiramiz. Guruh, narx va to‘langan pul keyin kiritiladi. Eski to‘lovlar tarixi ko‘chmaydi.",
       },
       {
-        question: "Hozirgi Excel va daftarlarimizdan qanday o‘tamiz?",
-        answerLogin:
-          "Ro‘yxatlaringizni birga ko‘rib chiqamiz. Qaysi ma’lumotlarni ko‘chirish va xodimlarni qanday o‘rgatishni sinovdan oldin kelishamiz.",
+        question: "Dastur qarzni undirib beradimi?",
+        answer: "Yo‘q. Kim, qancha qarzligini ko‘rsatadi. Pulni o‘zingiz olasiz.",
       },
       {
-        question: "Excel’dan import qilsa bo‘ladimi?",
-        answerLogin:
-          "Tugma orqali emas. O‘quvchilar ro‘yxatini CSV fayl bilan birga ko‘chiramiz: ism, familiya, telefon va kurs turi, bitta faylda 10 000 tagacha. Guruh, narx va qarz qoldig‘i keyin o‘quvchi kartasida kiritiladi. To‘lovlar tarixi va xodimlar fayl orqali ko‘chirilmaydi.",
+        question: "Mashinani GPS’da ko‘rsa bo‘ladimi?",
+        answer: "Hozir yo‘q. Mashina kimda ekani va qaysi darsga yozilgani ko‘rinadi.",
       },
       {
-        question: "Kirish huquqlari qanday boshqariladi?",
-        answerLogin:
-          "Har bir xodim ishiga mos bo‘limlarni ko‘radi. O‘zgarishni kim va qachon qilgani audit tarixida qoladi. Kirish huquqlarini ulashdan oldin birga tekshiramiz.",
+        question: "Demo bilan 14 kunlik sinovning farqi nima?",
+        answer: "Demoda o‘ylab topilgan maktabni ko‘rasiz. Sinovda o‘z maktabingiz bilan 14 kun ishlaysiz.",
       },
     ],
-  },
-  finalCta: {
-    title: "Avtomaktabingiz holatini bir joyda ko‘ring.",
-    demoButton: "Demoni ochish",
-    trialButton: "Sinov so‘rash",
   },
   footer: {
     tagline: "avtomaktab boshqaruv tizimi",
     links: [
       { label: "Imkoniyatlar", href: "#yol" },
-      { label: "Tariflar", href: "#tariflar" },
+      { label: "Sinab ko‘rish", href: "#tariflar" },
       { label: "Savollar", href: "#savollar" },
       { label: "Yangilanishlar", href: "/changelog" },
       { label: "Kirish", href: "https://app.automaktab.uz/login" },

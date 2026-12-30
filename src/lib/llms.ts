@@ -137,17 +137,17 @@ export function buildLlmsFullTxt(): string {
     const content = CONTENT[locale];
     const start = lines.length;
     lines.push(
-      `## ${LANGUAGE_NAME[locale]}: ${content.hero.title}${content.hero.titleAccent}`,
+      `## ${LANGUAGE_NAME[locale]}: ${content.hero.titleStart} ${content.hero.titleMuted} ${content.hero.titleEnd}`,
       "",
       `URL: ${homeUrl(locale)}`,
       "",
       content.hero.description,
       "",
-      `### ${content.faq.title}`,
+      `### ${content.faq.titleMuted} ${content.faq.title}`,
       "",
     );
     for (const item of content.faq.items) {
-      lines.push(`**${item.question}**`, "", item.answerLogin, "");
+      lines.push(`**${item.question}**`, "", item.answer, "");
     }
     if (locale === "uz") {
       for (const [question, answer] of FAQ_UZ) lines.push(`**${question}**`, "", answer, "");
