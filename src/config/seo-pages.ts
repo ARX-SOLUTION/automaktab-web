@@ -1025,7 +1025,7 @@ export const SEO_PAGES: Record<
         body: "Namuna ma’lumotlari bilan tanishing. Keyin maktabingiz uchun sinov shartlarini kelishamiz.",
         label: "Demoni ko‘rish",
       },
-      updatedAt: "2026-10-01",
+      updatedAt: "2026-12-30",
     },
     ru: {
       segments: ["pricing"],
@@ -1062,7 +1062,7 @@ export const SEO_PAGES: Record<
         body: "Познакомьтесь с системой на вымышленных данных. Затем согласуем пробный период для вашей школы.",
         label: "Посмотреть демо",
       },
-      updatedAt: "2026-10-01",
+      updatedAt: "2026-12-30",
     },
     en: {
       segments: ["pricing"],
@@ -1099,7 +1099,7 @@ export const SEO_PAGES: Record<
         body: "Get to know the system with sample data. Then we’ll agree on a trial for your school.",
         label: "See the demo",
       },
-      updatedAt: "2026-10-01",
+      updatedAt: "2026-12-30",
     },
   },
   leads: {

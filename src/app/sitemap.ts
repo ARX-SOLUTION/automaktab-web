@@ -11,6 +11,9 @@ import type { Locale } from "@/i18n/config";
 
 const BASE_URL = "https://automaktab.uz";
 
+/** Date the home page content last really changed; the changelog date says nothing about it. */
+const HOME_UPDATED_AT = "2026-12-30";
+
 export const revalidate = 3600;
 
 function localizedPath(path: string, locale: Locale) {
@@ -60,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .sort()
     .at(-1);
   const staticPages = [
-    { path: "/", priority: 1, changeFrequency: "weekly" as const, lastModified: latestRelease, locales },
+    { path: "/", priority: 1, changeFrequency: "weekly" as const, lastModified: new Date(HOME_UPDATED_AT), locales },
     {
       path: "/blog",
       priority: 0.8,
