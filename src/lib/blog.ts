@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cache } from "react";
+
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
 
 const API_BASE_URL = (
@@ -28,6 +30,18 @@ export type BlogPost = BlogListItem & {
   body_en: string;
   created_at: string;
   updated_at: string;
+};
+
+type BlogCardFields = Pick<BlogListItem,
+  | "id" | "slug" | "published_at"
+  | "title_uz" | "title_ru" | "title_en"
+  | "excerpt_uz" | "excerpt_ru" | "excerpt_en"
+>;
+
+// Unlike BlogPost, this snapshot deliberately carries no article bodies.
+type BlogIndexPost = BlogCardFields & {
+  status: "published";
+  available_locales: Locale[];
 };
 
 type Envelope<T> = { success: true; data: T };
@@ -74,8 +88,85 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function validSlug(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 120 &&
+    value.trim() === value && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+}
+
+function readIndexPost(value: unknown, locales: Locale[]): BlogIndexPost | null {
+  if (!isRecord(value)) return null;
+  const { id, slug, status, published_at, title_uz, title_ru, title_en,
+    excerpt_uz, excerpt_ru, excerpt_en } = value;
+  if (
+    typeof id !== "string" || !id.trim() || !validSlug(slug) || status !== "published" ||
+    !(published_at === null || (typeof published_at === "string" &&
+      Number.isFinite(Date.parse(published_at)))) ||
+    typeof title_uz !== "string" || typeof title_ru !== "string" || typeof title_en !== "string" ||
+    typeof excerpt_uz !== "string" || typeof excerpt_ru !== "string" || typeof excerpt_en !== "string"
+  ) return null;
+
+  const post: BlogIndexPost = { id, slug, status, published_at, title_uz, title_ru, title_en,
+    excerpt_uz, excerpt_ru, excerpt_en, available_locales: locales };
+  return locales.every(locale => localizeBlogPost(post, locale).title.trim())
+    ? post : null;
+}
+
+function readSnapshotLocales(value: unknown): Locale[] | null {
+  if (!Array.isArray(value)) return null;
+  const locales = SUPPORTED_LOCALES.filter(locale => value.includes(locale));
+  // Reject unknown, repeated, and out-of-order metadata rather than guessing.
+  return locales.length === value.length && locales.every((locale, index) => locale === value[index])
+    ? locales : null;
+}
+
+async function getIndexPost(item: unknown): Promise<BlogIndexPost | null> {
+  if (!isRecord(item) || !validSlug(item.slug)) return null;
+  const locales = readSnapshotLocales(item.available_locales);
+  if (locales !== null) {
+    if (locales.length === 0 && item.status === "published") return null;
+    const snapshot = readIndexPost(item, locales);
+    if (snapshot) return snapshot;
+  }
+
+  // Old servers or malformed rows still use the strict public detail endpoint.
+  // Use the freshly fetched card fields, not possibly stale list fields.
+  try {
+    const detail = await getBlogPost(item.slug);
+    return detail ? readIndexPost(detail, availableBlogLocales(detail)) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Only blog index cards and their index/noindex metadata consume this helper.
+// React gives both consumers the same per-render snapshot; ISR remains one hour.
+export const getBlogIndexPosts = cache(async (): Promise<BlogIndexPost[]> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/blog-posts?limit=100`, {
+      next: { revalidate: 3600 },
+    });
+    if (!response.ok) return [];
+
+    const envelope = (await response.json()) as Envelope<{ items: unknown[] }>;
+    const items = envelope.success === true && Array.isArray(envelope.data?.items)
+      ? envelope.data.items.slice(0, 100) : [];
+    const posts: BlogIndexPost[] = [];
+    for (let i = 0; i < items.length; i += 5) {
+      const cards = await Promise.all(items.slice(i, i + 5).map(getIndexPost));
+      posts.push(...cards.filter((card): card is BlogIndexPost => !!card && card.available_locales.length > 0));
+    }
+    return posts;
+  } catch {
+    return [];
+  }
+});
+
 export function localizeBlogPost(
-  post: BlogListItem | BlogPost,
+  post: BlogCardFields,
   locale: Locale,
 ) {
   if (locale === "ru") {

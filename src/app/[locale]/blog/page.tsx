@@ -6,7 +6,7 @@ import SiteFooter from "@/components/landing/SiteFooter";
 import SiteHeader from "@/components/landing/SiteHeader";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { BLOG_COPY } from "@/config/blog";
-import { getBlogPosts, localizeBlogPost, availableBlogLocales } from "@/lib/blog";
+import { getBlogIndexPosts, localizeBlogPost } from "@/lib/blog";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildLocaleAlternates } from "@/lib/locale-metadata";
 
@@ -48,8 +48,8 @@ export async function generateMetadata({
   const sharedMetadata = buildHomeMetadata(locale);
   // An empty index is thin content: keep it out of search results until the
   // first article in this language is published, then index it again.
-  const hasPosts = (await getBlogPosts()).some((post) =>
-    availableBlogLocales(post).includes(locale),
+  const hasPosts = (await getBlogIndexPosts()).some((post) =>
+    post.available_locales.includes(locale),
   );
 
   return {
@@ -82,7 +82,7 @@ export default async function BlogIndex({
   if (!isLocale(locale)) notFound();
 
   const copy = BLOG_COPY[locale];
-  const posts = (await getBlogPosts()).filter((post) => availableBlogLocales(post).includes(locale));
+  const posts = (await getBlogIndexPosts()).filter((post) => post.available_locales.includes(locale));
 
   return (
     <>

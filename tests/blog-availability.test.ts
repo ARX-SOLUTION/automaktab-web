@@ -5,7 +5,7 @@ import { switchLocalePath, preserveLocaleSuffix } from "@/lib/locale-metadata";
 import sitemap from "@/app/sitemap";
 import { generateMetadata as blogIndexMetadata } from "@/app/[locale]/blog/page";
 
-const post = { slug: "road & school", status: "published", title_uz: "Title", body_uz: "Body", title_ru: "Title", body_ru: "  ", title_en: "", body_en: "Body" } as BlogPost;
+const post: BlogPost = { id: "example", slug: "road & school", tags: [], status: "published", published_at: null, title_uz: "Title", body_uz: "Body", title_ru: "Title", body_ru: "  ", title_en: "", body_en: "Body", excerpt_uz: "", excerpt_ru: "", excerpt_en: "", cover_image_url: null, view_count: 0, created_at: "2026-10-01T00:00:00Z", updated_at: "2026-10-01T00:00:00Z" };
 describe("public blog availability", () => {
   it("requires published status and trimmed title/body, using only real fallback URLs", () => {
     expect(availableBlogLocales(post)).toEqual(["uz"]);
@@ -33,7 +33,7 @@ it("preserves current query and fragment for a locale click", () => {
 });
 
 describe("empty blog index", () => {
-  const published = { ...post, published_at: "2026-10-01T00:00:00Z" } as BlogPost;
+  const published = { ...post, slug: "road-school", published_at: "2026-10-01T00:00:00Z" } as BlogPost;
   function stubBlogApi(items: BlogPost[]) {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => input.includes("/blog-posts?")
       ? Response.json({ success: true, data: { items } })
