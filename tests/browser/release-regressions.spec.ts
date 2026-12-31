@@ -1,4 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Page } from "@playwright/test";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 // Regression checks for the 2 Oct 2026 production audit: supporting pages
 // lost their component CSS, and the changelog depended on the OS colour
@@ -127,6 +130,56 @@ test("the blog list fits a phone", async ({ page }) => {
   await page.goto("/blog");
   await expect(page.locator(".blog-index-list li").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("blog cards remain readable when the browser default font is enlarged", async ({ baseURL }) => {
+  const profile = await mkdtemp(join(tmpdir(), "blog-large-font-"));
+  try {
+    await mkdir(join(profile, "Default"));
+    await writeFile(join(profile, "Default", "Preferences"), JSON.stringify({
+      webkit: { webprefs: { default_font_size: 32 } },
+    }));
+    // The full Chromium browser honors the profile's native font preference.
+    // The headless shell and an injected root CSS size are not equivalent.
+    const context = await chromium.launchPersistentContext(profile, {
+      channel: "chromium", viewport: { width: 844, height: 390 },
+      reducedMotion: "reduce", serviceWorkers: "block",
+    });
+    try {
+      await context.route("**/*", (route) =>
+        new URL(route.request().url()).origin === baseURL ? route.continue() : route.abort(),
+      );
+      const page = context.pages()[0];
+      await page.goto(`${baseURL}/blog`);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.locator("html").evaluate((node) => getComputedStyle(node).fontSize)).toBe("32px");
+      const card = page.locator(".blog-index-list > li").first();
+      const headline = card.locator("h2 a");
+      await expect(headline).toBeVisible();
+      const contentWidth = (await card.locator(":scope > div").first().boundingBox())!.width;
+      expect.soft(contentWidth).toBeGreaterThan((await card.boundingBox())!.width / 2);
+
+      await page.setViewportSize({ width: 320, height: 844 });
+      await headline.evaluate((node) => {
+        node.textContent = "Avtomaktabdagi o‘quvchilarning barcha natijalari va qatnashuvini ko‘rsatadigan juda uzun sarlavha";
+      });
+      const fits = await headline.evaluate((node) => {
+        const bounds = node.parentElement!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return Array.from(range.getClientRects()).every((line) => line.left >= bounds.left - 1 && line.right <= bounds.right + 1);
+      });
+      expect(fits).toBe(true);
+      await headline.focus();
+      await expect(headline).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(card.locator(".blog-index-meta a")).toBeFocused();
+    } finally {
+      await context.close();
+    }
+  } finally {
+    await rm(profile, { recursive: true, force: true });
+  }
 });
 
 test("a blog article shows its picture and marks its lists", async ({ page }) => {
