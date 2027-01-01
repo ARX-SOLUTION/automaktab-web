@@ -81,9 +81,14 @@ function seoUrl(id: SeoPageId, locale: Locale) {
   return `${SITE_URL}${getSeoPagePath(id, locale)}`;
 }
 
-function pageLinks(ids: readonly SeoPageId[], locale: Locale) {
+function pageCopy(id: SeoPageId, locale: Locale, plans: Plans | null) {
+  const page = SEO_PAGES[id][locale];
+  return id === "pricing" ? pricingCopy(page, plans, locale) : page;
+}
+
+function pageLinks(ids: readonly SeoPageId[], locale: Locale, plans: Plans | null) {
   return ids.map((id) => {
-    const page = SEO_PAGES[id][locale];
+    const page = pageCopy(id, locale, plans);
     return uzWording(`- [${page.heading}](${seoUrl(id, locale)}): ${page.description}`, locale);
   });
 }
@@ -107,7 +112,7 @@ export function buildLlmsTxt(plans: Plans | null = null): string {
     "",
     "## Pricing and trial",
     "",
-    `- [Pricing](${seoUrl("pricing", "en")}): ${pricingCopy(SEO_PAGES.pricing.en, plans, "en").description} Demo with sample data; the password is given on request.`,
+    `- [Pricing](${seoUrl("pricing", "en")}): ${pageCopy("pricing", "en", plans).description} Demo with sample data; the password is given on request.`,
     "",
   ];
 
@@ -117,7 +122,7 @@ export function buildLlmsTxt(plans: Plans | null = null): string {
       `## ${LANGUAGE_NAME[locale]}`,
       "",
       uzWording(`- [${content.meta.title}](${homeUrl(locale)}): ${content.meta.description}`, locale),
-      ...pageLinks([...SEO_RELATED_PAGE_IDS, ...SEO_DETAIL_PAGE_IDS], locale),
+      ...pageLinks([...SEO_RELATED_PAGE_IDS, ...SEO_DETAIL_PAGE_IDS], locale, plans),
       "",
     );
   }
@@ -127,7 +132,7 @@ export function buildLlmsTxt(plans: Plans | null = null): string {
     "",
     `- [Full text](${SITE_URL}/llms-full.txt)`,
     `- [Changelog](${SITE_URL}/changelog)`,
-    ...pageLinks(SEO_LEGAL_PAGE_IDS, "en"),
+    ...pageLinks(SEO_LEGAL_PAGE_IDS, "en", plans),
     "",
   );
 
@@ -161,7 +166,7 @@ export function buildLlmsFullTxt(plans: Plans | null = null): string {
     }
 
     for (const id of [...SEO_RELATED_PAGE_IDS, ...SEO_DETAIL_PAGE_IDS, ...SEO_LEGAL_PAGE_IDS]) {
-      const page = id === "pricing" ? pricingCopy(SEO_PAGES[id][locale], plans, locale) : SEO_PAGES[id][locale];
+      const page = pageCopy(id, locale, plans);
       lines.push(
         `### ${page.heading}`,
         "",

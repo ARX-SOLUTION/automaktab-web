@@ -24,6 +24,20 @@ describe("llms.txt", () => {
   });
 });
 
+describe("llms.txt with known prices", () => {
+  const plan = (monthly_price: number) => ({ monthly_price, max_students: 150, max_branches: 1 });
+  const plans = { start: plan(500_000), standard: plan(800_000), network: plan(1_000_000) };
+
+  it("does not call the price a written offer in any language", () => {
+    const text = buildLlmsTxt(plans);
+    for (const locale of SUPPORTED_LOCALES) {
+      expect(text).not.toContain(SEO_PAGES.pricing[locale].heading);
+      expect(text).not.toContain(SEO_PAGES.pricing[locale].description);
+    }
+    expect(text.replace(/\s/g, " ").match(/500[ ,]000/g)).toHaveLength(4);
+  });
+});
+
 describe("llms-full.txt", () => {
   it("contains existing page and FAQ copy in every locale", () => {
     const text = buildLlmsFullTxt();
