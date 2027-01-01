@@ -61,7 +61,7 @@ function SizeField({ label, value, max, sliderMax, onChange }: SizeFieldProps) {
 export default function PlanCards({ plans, locale }: { plans: Plans; locale: Locale }) {
   const [students, setStudents] = useState(100);
   const [branches, setBranches] = useState(1);
-  const { cards, unit, larger, picker } = planCards(plans, locale);
+  const { cards, unit, note, picker } = planCards(plans, locale);
   const answer = recommendPlan(plans, students, branches, locale);
   const largest = Math.max(...PLAN_KEYS.map((key) => plans[key].max_students));
   const mostBranches = Math.max(10, ...PLAN_KEYS.map((key) => (plans[key].max_branches ?? 0) + 1));
@@ -102,7 +102,7 @@ export default function PlanCards({ plans, locale }: { plans: Plans; locale: Loc
           </li>
         ))}
       </ul>
-      <p className="plan-larger">{larger}</p>
+      <p className="plan-note">{note}</p>
     </section>
   );
 }
