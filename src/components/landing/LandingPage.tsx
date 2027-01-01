@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import { contentUz, type LandingContent } from "@/content/uz";
 import { contentRu } from "@/content/ru";
 import { contentEn } from "@/content/en";
+import { homeFaq, type Plans } from "@/content/plan-prices";
 import { getLandingConfig } from "@/config/landing-config";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
@@ -16,7 +17,7 @@ import "./home/home.css";
 const CONTENT: Record<Locale, LandingContent> = { uz: contentUz, ru: contentRu, en: contentEn };
 
 /** The home page. Its order follows the owner: my day, my questions, how it works, try it, doubts. */
-export default function LandingPage({ locale = "uz" }: { locale?: Locale }) {
+export default function LandingPage({ locale = "uz", plans = null }: { locale?: Locale; plans?: Plans | null }) {
   const content = CONTENT[locale];
   const { demo } = content.header;
 
@@ -28,7 +29,7 @@ export default function LandingPage({ locale = "uz" }: { locale?: Locale }) {
         <Questions content={content.questions} records={content.records} demo={demo} locale={locale} />
         <MoneyStage content={content.stage} records={content.records} />
         <Offer content={content.pricing} demo={demo} demoAccess={getLandingConfig().demoAccess} locale={locale} />
-        <Faq content={content.faq} />
+        <Faq content={homeFaq(content.faq, plans, locale)} />
       </PageMotion>
       <SiteFooter content={content.footer} locale={locale} />
     </div>

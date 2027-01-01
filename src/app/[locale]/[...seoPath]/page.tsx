@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DemoLink from "@/components/landing/DemoLink";
+import PlanCards from "@/components/landing/PlanCards";
+import PlanFeatures from "@/components/landing/PlanFeatures";
 import SiteFooter from "@/components/landing/SiteFooter";
 import SiteHeader from "@/components/landing/SiteHeader";
 import SeoVisual from "@/components/seo/SeoVisual";
@@ -20,14 +22,24 @@ import {
   type SeoPageId,
 } from "@/config/seo-pages";
 import { LANDING_COPY } from "@/config/landing";
+import { pricingCopy } from "@/content/plan-prices";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildLocalizedAlternates } from "@/lib/locale-metadata";
+import { getPlans } from "@/lib/plans";
 
 type SeoPageProps = {
   params: Promise<{ locale: string; seoPath: string[] }>;
 };
 
 export const dynamicParams = false;
+
+/** The page, with saved prices put into the pricing page's copy. */
+async function loadPage(locale: Locale, seoPath: string[]) {
+  const page = getSeoPage(locale, seoPath);
+  if (page?.id !== "pricing") return page && { ...page, plans: null };
+  const plans = await getPlans();
+  return { ...page, copy: pricingCopy(page.copy, plans, locale), plans };
+}
 
 export function generateStaticParams() {
   return getSeoPageStaticParams();
@@ -39,7 +51,7 @@ export async function generateMetadata({
   const { locale: candidate, seoPath } = await params;
   if (!isLocale(candidate)) notFound();
 
-  const page = getSeoPage(candidate, seoPath);
+  const page = await loadPage(candidate, seoPath);
   if (!page) notFound();
 
   const alternates = buildLocalizedAlternates(
@@ -76,10 +88,10 @@ export default async function SeoPage({
   const { locale: candidate, seoPath } = await params;
   if (!isLocale(candidate)) notFound();
 
-  const page = getSeoPage(candidate, seoPath);
+  const page = await loadPage(candidate, seoPath);
   if (!page) notFound();
 
-  const { copy, id } = page;
+  const { copy, id, plans } = page;
   const labels = TEMPLATE_LABELS[candidate];
   const isLegal = (SEO_LEGAL_PAGE_IDS as readonly SeoPageId[]).includes(id);
 
@@ -110,7 +122,12 @@ export default async function SeoPage({
           )}
         </header>
 
-        {copy.visual && <SeoVisual id={copy.visual} locale={candidate} />}
+        {plans ? (
+          <PlanCards plans={plans} locale={candidate} />
+        ) : (
+          copy.visual && <SeoVisual id={copy.visual} locale={candidate} />
+        )}
+        {id === "pricing" && <PlanFeatures locale={candidate} />}
 
         {copy.comparison && (
           <div className="seo-compare" role="region" aria-label={copy.comparison.caption} tabIndex={0}>

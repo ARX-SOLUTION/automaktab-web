@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/config";
 const BASE_URL = "https://automaktab.uz";
 
 /** Date the home page content last really changed; the changelog date says nothing about it. */
-const HOME_UPDATED_AT = "2026-12-30";
+const HOME_UPDATED_AT = "2027-01-01";
 
 export const revalidate = 3600;
 

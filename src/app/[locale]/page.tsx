@@ -9,6 +9,8 @@ import { contentEn } from "@/content/en";
 import { isLocale, type Locale } from "@/i18n/config";
 import { LANDING_COPY } from "@/config/landing";
 import { buildOpenGraphImageUrl } from "@/lib/locale-metadata";
+import { homeFaq } from "@/content/plan-prices";
+import { getPlans } from "@/lib/plans";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -49,6 +51,7 @@ export default async function Home({ params }: PageProps) {
   if (!isLocale(locale)) notFound();
 
   const content = contentByLocale[locale] || contentUz;
+  const plans = await getPlans();
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -90,7 +93,7 @@ export default async function Home({ params }: PageProps) {
       },
       {
         "@type": "FAQPage",
-        mainEntity: content.faq.items.map((item) => ({
+        mainEntity: homeFaq(content.faq, plans, locale).items.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -110,7 +113,7 @@ export default async function Home({ params }: PageProps) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <LandingPage locale={locale as Locale} />
+      <LandingPage locale={locale as Locale} plans={plans} />
     </>
   );
 }
