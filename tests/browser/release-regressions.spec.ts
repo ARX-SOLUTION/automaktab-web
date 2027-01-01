@@ -188,6 +188,7 @@ test("a blog article shows its picture and marks its lists", async ({ page }) =>
   const picture = page.locator(".article-evidence img");
   await expect(picture).toBeVisible();
   expect((await picture.boundingBox())!.height).toBeGreaterThan(150);
+  await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".article-prose ul:not(.article-tags)").first()).toHaveCSS("list-style-type", "disc");
 });
 

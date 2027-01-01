@@ -65,9 +65,9 @@ export async function generateMetadata({
       tags: post.tags,
       images: [
         {
-          url: "/images/product/dashboard.webp",
-          width: 1430,
-          height: 894,
+          url: "/images/product/dashboard-2026-12.webp",
+          width: 2246,
+          height: 1404,
           alt: localized.title,
         },
       ],
@@ -77,7 +77,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: localized.title,
       description: localized.excerpt,
-      images: ["/images/product/dashboard.webp"],
+      images: ["/images/product/dashboard-2026-12.webp"],
     },
   };
 }
@@ -107,7 +107,7 @@ export default async function BlogArticle({
     headline: localized.title,
     description: localized.excerpt,
     mainEntityOfPage: articleUrl,
-    image: "https://automaktab.uz/images/product/dashboard.webp",
+    image: "https://automaktab.uz/images/product/dashboard-2026-12.webp",
     datePublished: post.published_at,
     dateModified: post.updated_at,
     inLanguage: locale,
@@ -173,7 +173,7 @@ export default async function BlogArticle({
           </div>
           <div>
             <Image
-              src="/images/product/dashboard.webp"
+              src="/images/product/dashboard-2026-12.webp"
               alt={copy.evidenceImageAlt}
               fill
               preload
