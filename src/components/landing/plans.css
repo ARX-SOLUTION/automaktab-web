@@ -42,20 +42,36 @@
   font-size: clamp(26px, 2.6vw, 34px);
 }
 
-.plan-picker label {
+.plan-size {
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: baseline;
+  align-items: center;
   color: var(--c-ink);
 }
 
-.plan-picker output {
+.plan-size input[type="number"] {
+  width: 6.5rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--c-sand-400);
+  border-radius: 10px;
+  background: var(--c-paper);
+  color: inherit;
+  font: inherit;
   font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+  appearance: textfield;
 }
 
-.plan-picker input {
+.plan-size input[type="number"]::-webkit-inner-spin-button,
+.plan-size input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.plan-size input[type="range"] {
   grid-column: 1 / -1;
   width: 100%;
   height: 44px;

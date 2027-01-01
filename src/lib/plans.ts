@@ -11,21 +11,41 @@ function isPlan(value: unknown): value is Plan {
   return positive(monthly_price) && positive(max_students) && (max_branches === null || positive(max_branches));
 }
 
+const ATTEMPTS = 5;
+
+async function readPlans(): Promise<Plans> {
+  const response = await fetch(`${API_BASE_URL}/platform/pricing`, {
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error(`Pricing API answered ${response.status}`);
+  const { data } = (await response.json()) as { data?: Record<string, unknown> };
+  if (!data || !PLAN_KEYS.every((key) => isPlan(data[key]))) {
+    throw new Error("Pricing API sent an incomplete set of plans");
+  }
+  return data as Plans;
+}
+
 /**
- * Prices saved in the admin panel, at most five minutes old. Null when the API
- * does not answer with a complete set: pages then keep their "agreed in
- * writing" copy instead of showing a wrong or partial price.
+ * Prices saved in the admin panel, at most five minutes old.
+ *
+ * A dropped connection is tried again. If the API still gives no complete set,
+ * a build gets null and the pages keep their "agreed in writing" copy. The live
+ * site throws instead: Next.js then keeps serving the last page it made, so a
+ * short outage does not take the prices off the site.
  */
 export async function getPlans(): Promise<Plans | null> {
-  try {
-    const response = await fetch(`${API_BASE_URL}/platform/pricing`, {
-      next: { revalidate: 300 },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!response.ok) return null;
-    const { data } = (await response.json()) as { data?: Record<string, unknown> };
-    return data && PLAN_KEYS.every((key) => isPlan(data[key])) ? (data as Plans) : null;
-  } catch {
-    return null;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await readPlans();
+    } catch (error) {
+      if (attempt < ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 200));
+        continue;
+      }
+      const live = process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build";
+      if (live) throw error;
+      return null;
+    }
   }
 }

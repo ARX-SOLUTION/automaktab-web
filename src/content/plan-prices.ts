@@ -25,6 +25,8 @@ type PlanText = {
   larger: (count: string) => string;
   /** The same, when it is the branches that no plan holds. */
   moreBranches: string;
+  /** The same, when some plans are short of students and the others of branches. */
+  noSinglePlan: string;
   /** What one student costs a month when the plan is full. */
   perStudent: (price: string) => string;
   picker: {
@@ -62,6 +64,7 @@ const TEXT: Record<Locale, PlanText> = {
       count === null ? "Filial soni cheklanmagan" : count === 1 ? "1 ta filial" : `${count} tagacha filial`,
     larger: (count) => `O‘quvchi ${count} tadan ko‘p bo‘lsa, narxni kelishamiz.`,
     moreBranches: "Filiallaringiz tariflardagidan ko‘p.",
+    noSinglePlan: "Bunday hajm bitta tarifga sig‘maydi.",
     perStudent: (price) => `Bir o‘quvchiga ${price} so‘mdan`,
     picker: {
       title: "Maktabingizga qaysi tarif mos?",
@@ -95,6 +98,7 @@ const TEXT: Record<Locale, PlanText> = {
       count === null ? "Филиалы без ограничений" : count === 1 ? "1 филиал" : `До ${count} филиалов`,
     larger: (count) => `Если учеников больше ${count}, цену согласуем.`,
     moreBranches: "Филиалов больше, чем в тарифах.",
+    noSinglePlan: "Такой размер не помещается ни в один тариф.",
     perStudent: (price) => `От ${price} сум за ученика`,
     picker: {
       title: "Какой тариф подойдёт вашей школе?",
@@ -128,6 +132,7 @@ const TEXT: Record<Locale, PlanText> = {
       count === null ? "Unlimited branches" : count === 1 ? "1 branch" : `Up to ${count} branches`,
     larger: (count) => `With more than ${count} students, we agree on the price.`,
     moreBranches: "You have more branches than the plans cover.",
+    noSinglePlan: "No single plan covers this size.",
     perStudent: (price) => `From ${price} UZS per student`,
     picker: {
       title: "Which plan fits your school?",
@@ -184,7 +189,10 @@ export function recommendPlan(plans: Plans, students: number, branches: number, 
   const index = order.findIndex((key) => !overLimit(plans[key], students, branches));
   if (index === -1) {
     const tooManyStudents = order.every((key) => students > plans[key].max_students);
-    const reason = tooManyStudents ? planCards(plans, locale).larger : text.moreBranches;
+    const tooManyBranches = order.every((key) => branches > (plans[key].max_branches ?? Infinity));
+    let reason = text.noSinglePlan;
+    if (tooManyStudents) reason = planCards(plans, locale).larger;
+    else if (tooManyBranches) reason = text.moreBranches;
     return { key: null, title: text.picker.noMatch, reasons: [reason] };
   }
 

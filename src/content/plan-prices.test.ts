@@ -105,6 +105,15 @@ describe("recommendPlan", () => {
     });
   });
 
+  it("blames neither limit alone when each plan is short of something else", () => {
+    const crossed = {
+      start: { ...PLANS.start, max_students: 1000, max_branches: 1 },
+      standard: { ...PLANS.standard, max_students: 100, max_branches: 3 },
+      network: { ...PLANS.network, max_students: 100, max_branches: null },
+    };
+    expect(recommend(500, 2, crossed).reasons).toEqual(["Bunday hajm bitta tarifga sig‘maydi."]);
+  });
+
   it("follows the prices saved in the admin panel, not the order of the plans", () => {
     const cheapNetwork = { ...PLANS, network: { ...PLANS.network, monthly_price: 400_000 } };
     expect(recommend(100, 1, cheapNetwork).key).toBe("network");
