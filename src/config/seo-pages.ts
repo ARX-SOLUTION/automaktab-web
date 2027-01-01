@@ -1018,6 +1018,11 @@ export const SEO_PAGES: Record<
           answer:
             "Davom etish yoki to‘xtatish sizning qaroringiz.",
         },
+        {
+          question: "Dastyor AI nima qila oladi?",
+          answer:
+            "Qarz, tushum, davomat, murojaat va avtopark bo‘yicha savolga umumiy raqamlar bilan javob beradi. Savol va shu raqamlar tashqi AI xizmatiga yuborilishi mumkin, shuning uchun ism yoki telefon yozmang.",
+        },
       ],
       relatedLabel: "Boshqa imkoniyatlar",
       cta: {
@@ -1025,7 +1030,7 @@ export const SEO_PAGES: Record<
         body: "Namuna ma’lumotlari bilan tanishing. Keyin maktabingiz uchun sinov shartlarini kelishamiz.",
         label: "Demoni ko‘rish",
       },
-      updatedAt: "2026-12-30",
+      updatedAt: "2027-01-01",
     },
     ru: {
       segments: ["pricing"],
@@ -1055,6 +1060,11 @@ export const SEO_PAGES: Record<
           answer:
             "Продолжить или остановиться решаете вы.",
         },
+        {
+          question: "Что умеет Dastyor AI?",
+          answer:
+            "Отвечает на вопросы о долгах, выручке, посещаемости, заявках и автопарке общими цифрами. Вопрос и эти цифры могут передаваться внешнему ИИ-сервису, поэтому не пишите имена и телефоны.",
+        },
       ],
       relatedLabel: "Другие возможности",
       cta: {
@@ -1062,7 +1072,7 @@ export const SEO_PAGES: Record<
         body: "Познакомьтесь с системой на вымышленных данных. Затем согласуем пробный период для вашей школы.",
         label: "Посмотреть демо",
       },
-      updatedAt: "2026-12-30",
+      updatedAt: "2027-01-01",
     },
     en: {
       segments: ["pricing"],
@@ -1092,6 +1102,11 @@ export const SEO_PAGES: Record<
           answer:
             "You decide whether to continue.",
         },
+        {
+          question: "What can Dastyor AI do?",
+          answer:
+            "It answers questions about debt, revenue, attendance, leads and the fleet with totals. The question and those totals may be sent to an external AI service, so leave out names and phone numbers.",
+        },
       ],
       relatedLabel: "Other features",
       cta: {
@@ -1099,7 +1114,7 @@ export const SEO_PAGES: Record<
         body: "Get to know the system with sample data. Then we’ll agree on a trial for your school.",
         label: "See the demo",
       },
-      updatedAt: "2026-12-30",
+      updatedAt: "2027-01-01",
     },
   },
   leads: {

@@ -9,6 +9,7 @@ import {
   SEO_RELATED_PAGE_IDS,
   type SeoPageId,
 } from "@/config/seo-pages";
+import { homeFaq, priceFrom, pricingCopy, type Plans } from "@/content/plan-prices";
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
 import { localePath } from "@/lib/locale-metadata";
 
@@ -47,13 +48,16 @@ const OTHER_FEATURES = [
   "Internal theory test: road-rules (YHQ) questions by topic (11 topics), time limit, pass mark. Internal school test, not the state exam.",
   "Leads: source, stage, responsible staff member, next follow-up.",
   "Fleet: vehicle status, instructor, maintenance, insurance, fuel records; expenses paid / unpaid.",
+  "Dastyor AI assistant: owners, managers, operators and accountants ask about debt, revenue, attendance, leads and the fleet; figures come from the school's own totals.",
   "Daily Telegram report at 08:00 (Tashkent): yesterday's revenue and new students.",
 ];
 
 // Uzbek FAQ answers for AI search, written only from facts the site states.
+const PRICE_QUESTION = "Avtomaktab CRM narxi qancha?";
+
 const FAQ_UZ: ReadonlyArray<readonly [string, string]> = [
   ["automaktab.uz nima?", "O‘zbekistondagi avtomaktablar uchun CRM. Filiallar, o‘quvchilar, to‘lov va qarzdorlik, guruh va jadval, davomat, amaliy haydash va hisobotlar bitta tizimda yuritiladi."],
-  ["Avtomaktab CRM narxi qancha?", "Narx filiallar va o‘quvchilar soniga qarab yozma taklifda beriladi. Maktabingiz ma’lumotlari bilan 14 kunlik sinov bor. Demo parolini ariza qoldirsangiz aytamiz."],
+  [PRICE_QUESTION, "Narx filiallar va o‘quvchilar soniga qarab yozma taklifda beriladi. Maktabingiz ma’lumotlari bilan 14 kunlik sinov bor. Demo parolini ariza qoldirsangiz aytamiz."],
   ["O‘quvchilarning qarzdorligini qanday ko‘raman?", "Har bir o‘quvchi kartasida to‘lov tarixi va qolgan qarz turadi. Qarzdorlarni filial va guruh bo‘yicha topish mumkin."],
   ["Amaliy haydash soatlari hisoblanadimi?", "Ha. O‘tilgan va qolgan daqiqalar hamda instruktor tasdig‘i qayd etiladi."],
   ["Bir nechta filialni boshqarsa bo‘ladimi?", "Ha. Rahbar barcha filiallar tushumi va qarzdorligini bir panelda solishtiradi."],
@@ -91,7 +95,7 @@ function featureLines() {
   ];
 }
 
-export function buildLlmsTxt(): string {
+export function buildLlmsTxt(plans: Plans | null = null): string {
   const lines = [
     "# automaktab.uz",
     "",
@@ -103,7 +107,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Pricing and trial",
     "",
-    `- [Pricing](${seoUrl("pricing", "en")}): ${SEO_PAGES.pricing.en.description} Demo with sample data; the password is given on request.`,
+    `- [Pricing](${seoUrl("pricing", "en")}): ${pricingCopy(SEO_PAGES.pricing.en, plans, "en").description} Demo with sample data; the password is given on request.`,
     "",
   ];
 
@@ -130,7 +134,7 @@ export function buildLlmsTxt(): string {
   return lines.join("\n");
 }
 
-export function buildLlmsFullTxt(): string {
+export function buildLlmsFullTxt(plans: Plans | null = null): string {
   const lines = [`# automaktab.uz`, "", `> ${SUMMARY}`, "", "## Features", "", ...featureLines(), ""];
 
   for (const locale of SUPPORTED_LOCALES) {
@@ -146,15 +150,18 @@ export function buildLlmsFullTxt(): string {
       `### ${content.faq.titleMuted} ${content.faq.title}`,
       "",
     );
-    for (const item of content.faq.items) {
+    for (const item of homeFaq(content.faq, plans, locale).items) {
       lines.push(`**${item.question}**`, "", item.answer, "");
     }
     if (locale === "uz") {
-      for (const [question, answer] of FAQ_UZ) lines.push(`**${question}**`, "", answer, "");
+      for (const [question, answer] of FAQ_UZ) {
+        const known = question === PRICE_QUESTION && plans ? priceFrom(plans, "uz") : answer;
+        lines.push(`**${question}**`, "", known, "");
+      }
     }
 
     for (const id of [...SEO_RELATED_PAGE_IDS, ...SEO_DETAIL_PAGE_IDS, ...SEO_LEGAL_PAGE_IDS]) {
-      const page = SEO_PAGES[id][locale];
+      const page = id === "pricing" ? pricingCopy(SEO_PAGES[id][locale], plans, locale) : SEO_PAGES[id][locale];
       lines.push(
         `### ${page.heading}`,
         "",

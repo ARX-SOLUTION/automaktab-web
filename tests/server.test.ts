@@ -8,6 +8,8 @@ import { buildLocaleAlternates } from "@/lib/locale-metadata";
 import { contentUz, type LandingContent } from "@/content/uz";
 import { contentRu } from "@/content/ru";
 import { contentEn } from "@/content/en";
+import { pricingCopy } from "@/content/plan-prices";
+import { SEO_PAGES } from "@/config/seo-pages";
 
 const CONTENT: Record<Locale, LandingContent> = { uz: contentUz, ru: contentRu, en: contentEn };
 
@@ -296,6 +298,12 @@ const SEO_ROUTE_GROUPS: SeoRouteGroup[] = [
   },
 ];
 
+/** The build shows plans when the API answered it, and the written-offer copy when it did not. */
+function pricedHeading(locale: Locale) {
+  const plan = { monthly_price: 1, max_students: 1, max_branches: 1 };
+  return pricingCopy(SEO_PAGES.pricing[locale], { start: plan, standard: plan, network: plan }, locale).heading;
+}
+
 const SEO_ROUTES = SEO_ROUTE_GROUPS.flatMap((group) =>
   (Object.entries(group.paths) as Array<[Locale, string]>).map(
     ([locale, route]) => ({
@@ -545,7 +553,8 @@ describe.each(SEO_ROUTES)(
 
       expect(res.status).toBe(200);
       expect(html).toContain(`<html lang="${locale}"`);
-      expect(html).toContain(headings[locale]);
+      const expected = id === "pricing" ? [headings[locale], pricedHeading(locale)] : [headings[locale]];
+      expect(expected.some((heading) => html.includes(heading))).toBe(true);
       expect(html.match(/<title>(.*?)<\/title>/)?.[1]).toContain(
         titleSignals[locale],
       );
