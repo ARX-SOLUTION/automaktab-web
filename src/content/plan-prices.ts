@@ -27,6 +27,8 @@ type PlanText = {
   moreBranches: string;
   /** The same, when some plans are short of students and the others of branches. */
   noSinglePlan: string;
+  /** Whether tax comes on top of the prices. */
+  vat: string;
   /** What one student costs a month when the plan is full. */
   perStudent: (price: string) => string;
   picker: {
@@ -47,7 +49,7 @@ type PlanText = {
   /** The short answer to "how much": the cheapest plan and what it covers. */
   from: (price: string, branches: string, students: string) => string;
   /** All plan prices in one sentence, for the pricing page's first question. */
-  all: (list: string, larger: string) => string;
+  all: (list: string, note: string) => string;
 };
 
 const TEXT: Record<Locale, PlanText> = {
@@ -65,6 +67,7 @@ const TEXT: Record<Locale, PlanText> = {
     larger: (count) => `O‘quvchi ${count} tadan ko‘p bo‘lsa, narxni kelishamiz.`,
     moreBranches: "Filiallaringiz tariflardagidan ko‘p.",
     noSinglePlan: "Bunday hajm bitta tarifga sig‘maydi.",
+    vat: "Narx yakuniy, QQS ichida.",
     perStudent: (price) => `Bir o‘quvchiga ${price} so‘mdan`,
     picker: {
       title: "Maktabingizga qaysi tarif mos?",
@@ -83,7 +86,7 @@ const TEXT: Record<Locale, PlanText> = {
     description: (price) =>
       `Avtomaktab dasturi oyiga ${price} so‘mdan. Uchta tarif, farqi faqat hajmda. Avval 14 kunlik sinov.`,
     from: (price, branches, students) => `Oyiga ${price} so‘mdan: ${branches}, ${students}.`,
-    all: (list, larger) => `Faol o‘quvchilar va filiallar soniga qarab. Oyiga: ${list} so‘m. ${larger}`,
+    all: (list, note) => `Faol o‘quvchilar va filiallar soniga qarab. Oyiga: ${list} so‘m. ${note}`,
   },
   ru: {
     names: { start: "Начальный", standard: "Стандарт", network: "Сеть" },
@@ -99,6 +102,7 @@ const TEXT: Record<Locale, PlanText> = {
     larger: (count) => `Если учеников больше ${count}, цену согласуем.`,
     moreBranches: "Филиалов больше, чем в тарифах.",
     noSinglePlan: "Такой размер не помещается ни в один тариф.",
+    vat: "Цена окончательная, НДС включён.",
     perStudent: (price) => `От ${price} сум за ученика`,
     picker: {
       title: "Какой тариф подойдёт вашей школе?",
@@ -117,7 +121,7 @@ const TEXT: Record<Locale, PlanText> = {
     description: (price) =>
       `Программа для автошколы от ${price} сум в месяц. Три тарифа, отличаются только объёмом. Сначала 14 дней пробного периода.`,
     from: (price, branches, students) => `От ${price} сум в месяц: ${branches}, ${students}.`,
-    all: (list, larger) => `По числу активных учеников и филиалов. В месяц: ${list} сум. ${larger}`,
+    all: (list, note) => `По числу активных учеников и филиалов. В месяц: ${list} сум. ${note}`,
   },
   en: {
     names: { start: "Starter", standard: "Standard", network: "Network" },
@@ -133,6 +137,7 @@ const TEXT: Record<Locale, PlanText> = {
     larger: (count) => `With more than ${count} students, we agree on the price.`,
     moreBranches: "You have more branches than the plans cover.",
     noSinglePlan: "No single plan covers this size.",
+    vat: "The price is final, VAT included.",
     perStudent: (price) => `From ${price} UZS per student`,
     picker: {
       title: "Which plan fits your school?",
@@ -151,7 +156,7 @@ const TEXT: Record<Locale, PlanText> = {
     description: (price) =>
       `Driving school software from ${price} UZS a month. Three plans that differ only in size, after a 14-day trial.`,
     from: (price, branches, students) => `From ${price} UZS a month: ${branches}, ${students}.`,
-    all: (list, larger) => `By the number of active students and branches. A month: ${list} UZS. ${larger}`,
+    all: (list, note) => `By the number of active students and branches. A month: ${list} UZS. ${note}`,
   },
 };
 
@@ -217,9 +222,11 @@ export function recommendPlan(plans: Plans, students: number, branches: number, 
 export function planCards(plans: Plans, locale: Locale) {
   const text = TEXT[locale];
   const largest = Math.max(...PLAN_KEYS.map((key) => plans[key].max_students));
+  const larger = text.larger(amount(largest, locale));
   return {
     unit: text.unit,
-    larger: text.larger(amount(largest, locale)),
+    larger,
+    note: `${text.vat} ${larger}`,
     picker: text.picker,
     cards: PLAN_KEYS.map((key) => ({
       key,
@@ -247,7 +254,7 @@ export function priceFrom(plans: Plans, locale: Locale) {
 export function pricingCopy(copy: SeoPageCopy, plans: Plans | null, locale: Locale): SeoPageCopy {
   if (!plans) return copy;
   const text = TEXT[locale];
-  const { cards, larger } = planCards(plans, locale);
+  const { cards, note } = planCards(plans, locale);
   const list = cards.map((card) => `${card.name} ${card.price}`).join(", ");
   const [first, ...rest] = copy.faq ?? [];
   return {
@@ -255,7 +262,7 @@ export function pricingCopy(copy: SeoPageCopy, plans: Plans | null, locale: Loca
     description: text.description(amount(cheapest(plans).monthly_price, locale)),
     heading: text.heading,
     intro: text.intro,
-    faq: first && [{ ...first, answer: text.all(list, larger) }, ...rest],
+    faq: first && [{ ...first, answer: text.all(list, note) }, ...rest],
   };
 }
 

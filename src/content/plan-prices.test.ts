@@ -37,6 +37,15 @@ describe("plan prices in the copy", () => {
     }
   });
 
+  it("says that VAT is in the price, under the cards and in the first answer", () => {
+    const vat = { uz: "QQS ichida", ru: "НДС включён", en: "VAT included" };
+    for (const locale of SUPPORTED_LOCALES) {
+      expect(planCards(PLANS, locale).note).toContain(vat[locale]);
+      expect(pricingCopy(SEO_PAGES.pricing[locale], PLANS, locale).faq?.[0].answer).toContain(vat[locale]);
+      expect(recommendPlan(PLANS, 601, 1, locale).reasons.join()).not.toContain(vat[locale]);
+    }
+  });
+
   it("leaves today's copy alone while the prices are not known", () => {
     expect(pricingCopy(SEO_PAGES.pricing.uz, null, "uz")).toBe(SEO_PAGES.pricing.uz);
     expect(homeFaq(contentUz.faq, null, "uz")).toBe(contentUz.faq);
