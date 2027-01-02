@@ -88,7 +88,7 @@ Manrope for everything, JetBrains Mono for versions and identifiers. A headline 
 - **Money:** one record lands in four places, then the day's money, then the branches.
 - **Offer, FAQ, footer.** Nothing else on the home page.
 
-Controls are at least 44px high.
+Controls are at least 44px high. Article tags use a concentric radius of half the single-line outer height; text-only padding adds 0.21 × radius to the existing inline padding. Long labels may wrap without shrinking the text or click target; the cap stretches vertically while its horizontal radius keeps the text inset consistent.
 
 ## Motion
 

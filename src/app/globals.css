@@ -907,6 +907,7 @@ body { scrollbar-color: var(--c-sand-400) var(--c-paper); }
 
   .article-tags {
     display: flex;
+    align-items: flex-start;
     max-width: 48rem;
     flex-wrap: wrap;
     gap: 0.55rem;
@@ -916,18 +917,36 @@ body { scrollbar-color: var(--c-sand-400) var(--c-paper); }
   }
 
   .article-tags li {
+    --pill-min-height: 44px;
+    --pill-border-width: 1px;
+    --pill-text-padding: 1rem;
+    --pill-height: max(var(--pill-min-height), calc(1lh + 2 * var(--pill-border-width)));
+    --pill-radius: calc(var(--pill-height) / 2);
     display: inline-flex;
-    min-height: 44px;
+    min-height: var(--pill-height);
+    max-width: 100%;
+    min-width: 0;
     align-items: center;
-    padding: 0 1rem;
+    padding-block: 0;
+    padding-inline: calc(var(--pill-text-padding) + .21 * var(--pill-radius));
+    border-width: var(--pill-border-width);
+    /* Keep a full vertical cap when an unusually long label wraps. */
+    border-radius: var(--pill-radius) / 50%;
+    overflow-wrap: anywhere;
     color: var(--c-body-2);
     font-size: 0.85rem;
     font-weight: 700;
   }
 
+  /* Linked chips retain a 44px click target inside the border. */
+  .article-tags li:has(> a) {
+    --pill-height: calc(max(var(--pill-min-height), 1lh) + 2 * var(--pill-border-width));
+  }
+
   .article-tags a {
     display: inline-flex;
-    min-height: 44px;
+    min-width: 0;
+    min-height: var(--pill-min-height);
     align-items: center;
     color: var(--c-ink);
   }
